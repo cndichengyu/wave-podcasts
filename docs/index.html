@@ -3,312 +3,479 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>播客 · Wave Podcasts — 原生运行在 Android 的苹果播客</title>
-  <meta name="description" content="播客 · Wave Podcasts：面向 Android 原生打造的 iOS 26 液态玻璃苹果播客。悬浮变形底座、33 大官方实时榜单、零依赖 RSS 2.0 与 OPML、0.5×–2.5× 专业播控与软件内高速更新。" />
-  <meta name="theme-color" content="#7D22EC" />
+  <title>播客 · Wave Podcasts — 好声音，值得被认真听见</title>
+  <meta name="description" content="播客 Wave Podcasts：把 Apple 播客的克制与声场美学带回 Android。离屏出血液态玻璃、33 大官方实时榜单、原生零依赖 RSS 2.0 与 OPML 订阅，纯净无广告。" />
+  <meta name="theme-color" content="#EAE6DF" />
   <link rel="icon" type="image/svg+xml" href="images/icon.svg" />
   <style>
     :root {
-      --bg: #F5F5F7;
-      --surface: #FFFFFF;
-      --surface-tint: #F1EEF8;
-      --glass: rgba(255, 255, 255, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.9);
-      --border: rgba(20, 16, 36, 0.08);
-      --border-strong: rgba(20, 16, 36, 0.14);
-      --text: #1D1D1F;
-      --text-2: #5E5C6B;
-      --text-3: #868494;
-      --accent: #7D22EC;
-      --accent-2: #9F44F9;
-      --accent-soft: rgba(125, 34, 236, 0.10);
-      --accent-glow: rgba(125, 34, 236, 0.28);
-      --ok: #10B981;
-      --shadow-sm: 0 4px 16px rgba(18, 12, 40, 0.05);
-      --shadow-md: 0 18px 44px rgba(18, 12, 40, 0.08);
-      --shadow-lg: 0 32px 72px rgba(18, 12, 40, 0.16);
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
-      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --desk: #E8E4DC;
+      --paper: #F9F7F3;
+      --paper-tint: #F1EDE5;
+      --chassis: #ECE7DE;
+      --ink: #191816;
+      --ink-2: #58544D;
+      --ink-3: #8A847A;
+      --rule: rgba(25, 24, 22, 0.11);
+      --rule-strong: rgba(25, 24, 22, 0.22);
+      --violet: #6D1ED4;
+      --violet-soft: rgba(109, 30, 212, 0.09);
+      --vermilion: #D93824;
+      --ok: #1D8A56;
+      --glass-bg: rgba(249, 247, 243, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.90);
+      --sheet-shadow:
+        0 24px 60px rgba(26, 22, 16, 0.10),
+        0 2px 8px rgba(26, 22, 16, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+      --font-serif: "New York", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
     }
 
-    html[data-theme="dark"] {
-      --bg: #000000;
-      --surface: #141418;
-      --surface-tint: #1C1B24;
-      --glass: rgba(26, 26, 32, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #F5F5F7;
-      --text-2: #A5A3B2;
-      --text-3: #6E6C7C;
-      --accent: #B85CFF;
-      --accent-2: #CE84FF;
-      --accent-soft: rgba(184, 92, 255, 0.16);
-      --accent-glow: rgba(184, 92, 255, 0.34);
-      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.40);
-      --shadow-md: 0 20px 50px rgba(0, 0, 0, 0.56);
-      --shadow-lg: 0 36px 84px rgba(0, 0, 0, 0.78);
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --desk: #0D0D0C;
+        --paper: #171615;
+        --paper-tint: #1F1E1C;
+        --chassis: #242220;
+        --ink: #F2EFE9;
+        --ink-2: #ABA59B;
+        --ink-3: #757068;
+        --rule: rgba(242, 239, 233, 0.11);
+        --rule-strong: rgba(242, 239, 233, 0.22);
+        --violet: #B66BFF;
+        --violet-soft: rgba(182, 107, 255, 0.14);
+        --vermilion: #FF5540;
+        --ok: #34D399;
+        --glass-bg: rgba(25, 24, 23, 0.82);
+        --glass-border: rgba(255, 255, 255, 0.12);
+        --sheet-shadow:
+          0 28px 70px rgba(0, 0, 0, 0.62),
+          inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 84px;
+      scroll-padding-top: 86px;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
     body {
       font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      background: var(--desk);
+      color: var(--ink);
+      line-height: 1.7;
       overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      padding-bottom: 56px;
     }
+    /* 极细腻磨砂纸/阳极氧化肌理 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; border: none; background: none; color: inherit; cursor: pointer; }
     img { display: block; max-width: 100%; }
 
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
+    /* ==================== 顶部悬浮磨砂导航胶囊 ==================== */
+    .nav-wrap {
+      position: fixed;
+      top: 14px;
+      left: 0;
+      right: 0;
+      z-index: 120;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
     }
-
-    /* ==================== 1. 顶部极简毛玻璃导航 ==================== */
-    .site-nav {
-      position: sticky;
-      top: 0;
-      z-index: 90;
-      height: 56px;
-      background: color-mix(in srgb, var(--bg) 78%, transparent);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      height: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
+    .nav-pill {
+      pointer-events: auto;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 20px;
+      padding: 7px 9px 7px 13px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 28px rgba(20, 16, 10, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      max-width: 100%;
     }
     .nav-brand {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 9px;
-      font-size: 15px;
+      font-family: var(--font-serif);
       font-weight: 700;
-      letter-spacing: -0.01em;
+      font-size: 15px;
+      white-space: nowrap;
     }
     .nav-brand img {
       width: 26px;
       height: 26px;
       border-radius: 7px;
-      box-shadow: 0 3px 10px var(--accent-glow);
+      box-shadow: 0 2px 8px rgba(109, 30, 212, 0.25);
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 18px;
       font-size: 13.5px;
       font-weight: 500;
-      color: var(--text-2);
+      color: var(--ink-2);
     }
-    .nav-links a { transition: color 0.2s; }
-    .nav-links a:hover { color: var(--text); }
-    .nav-right {
+    .nav-links a { transition: color 0.18s; white-space: nowrap; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .nav-cta:hover { transform: scale(1.03); opacity: 0.9; }
+
+    /* 右上角演播室波段指示牌（随滚动切换当前频道号） */
+    .studio-tag {
+      position: fixed;
+      top: 0;
+      right: clamp(14px, 3vw, 38px);
+      z-index: 110;
+      width: 34px;
+      padding: 12px 0 10px;
+      border-radius: 0 0 8px 8px;
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.20);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: padding-top 0.22s ease;
+    }
+    .studio-tag:hover { padding-top: 17px; }
+    .studio-led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      box-shadow: 0 0 6px var(--vermilion);
+    }
+    .studio-ch {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      writing-mode: vertical-rl;
+    }
+
+    /* ==================== 主版式容器（实体电台节目单 / 调音台机身） ==================== */
+    .edition-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 84px 20px 0;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .sheet {
+      position: relative;
+      background: var(--paper);
+      border-radius: 22px;
+      border: 1px solid var(--rule);
+      box-shadow: var(--sheet-shadow);
+      overflow: hidden;
+    }
+    #top.sheet { overflow: visible; }
+    #top .sheet-top-bar { border-radius: 22px 22px 0 0; }
+    #top .col-left { border-radius: 0 0 0 22px; }
+    #top .col-right { border-radius: 0 0 22px 0; }
+
+    /* 顶部模拟调频刻度尺（Braun / Hi-Fi 收音机标尺） */
+    .tuner-strip {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 28px;
+      background: var(--paper-tint);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
     }
-    .theme-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-2);
-      transition: color 0.2s, border-color 0.2s, transform 0.2s;
-    }
-    .theme-btn:hover { color: var(--accent); border-color: var(--accent); transform: scale(1.05); }
-    .nav-cta {
-      padding: 7px 15px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      transition: transform 0.2s, filter 0.2s;
-    }
-    .nav-cta:hover { transform: translateY(-1px); filter: brightness(1.08); }
-
-    /* ==================== 2. Apple Keynote 居中首屏 + 三机陈列 ==================== */
-    .hero {
+    .tuner-scale {
+      flex: 1;
       position: relative;
-      padding: 68px 0 88px;
-      overflow: hidden;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--rule-strong) 0 1px,
+        transparent 1px 10px
+      );
+      background-size: 100% 7px;
+      background-position: bottom;
+      background-repeat: no-repeat;
     }
-    .hero-glow {
+    .tuner-scale span {
+      background: var(--paper-tint);
+      padding: 0 4px;
+      font-size: 10px;
+      transform: translateY(-4px);
+    }
+    .tuner-needle-static {
       position: absolute;
-      top: -120px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 980px;
-      height: 540px;
+      left: 49%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--vermilion);
+    }
+    .tuner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tuner-badge i {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 68%);
-      pointer-events: none;
-      z-index: 0;
+      background: var(--vermilion);
     }
-    .hero-header {
+
+    /* 双栏主机身布局 */
+    .split-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .leaf {
+      padding: 44px 44px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       position: relative;
-      z-index: 2;
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto;
     }
-    .app-icon-wrap {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 20px;
-      border-radius: 20px;
-      box-shadow: 0 14px 34px var(--accent-glow);
-      overflow: hidden;
+    .leaf-divider {
+      border-right: 1px solid var(--rule);
     }
-    .app-icon-wrap img { width: 100%; height: 100%; }
-    .hero-eyebrow {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      margin-bottom: 12px;
+    .single-pad {
+      padding: 46px 44px 48px;
     }
-    .hero h1 {
-      font-size: clamp(36px, 5.2vw, 58px);
-      font-weight: 800;
-      line-height: 1.14;
-      letter-spacing: -0.035em;
+
+    /* 页眉与页脚标注线 */
+    .running-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink-3);
+      padding-bottom: 13px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+      text-transform: uppercase;
+    }
+    .folio-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+      margin-top: 28px;
+      padding-top: 13px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--violet);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .editorial-h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(38px, 4.6vw, 56px);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
       margin-bottom: 18px;
     }
-    .hero-sub {
-      font-size: 17px;
-      color: var(--text-2);
-      line-height: 1.68;
-      max-width: 600px;
-      margin: 0 auto 30px;
+    .editorial-h1 em {
+      font-style: normal;
+      color: var(--violet);
+    }
+    .editorial-h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3.1vw, 36px);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+    }
+    .lead {
+      font-size: 15px;
+      color: var(--ink-2);
+      line-height: 1.78;
     }
 
-    /* 主下载按钮 + 精致线路下拉框 */
+    /* ==================== CH 00：首屏节目单 + 声学点阵图版 ==================== */
+    .edition-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .edition-mark img {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(109, 30, 212, 0.24);
+    }
+    .edition-mark .t {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .edition-mark .s {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-top: 26px;
+      margin-bottom: 14px;
     }
-    .btn-download {
+    .btn-ink {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 13px 26px;
+      gap: 8px;
+      padding: 13px 24px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      font-size: 15px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 14.5px;
       font-weight: 600;
-      box-shadow: 0 12px 28px var(--accent-glow);
-      transition: transform 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.22s;
+      box-shadow: 0 10px 24px rgba(20, 16, 10, 0.16);
+      transition: transform 0.2s, opacity 0.2s;
     }
-    .btn-download:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 36px var(--accent-glow);
-    }
+    .btn-ink:hover { transform: translateY(-2px); opacity: 0.92; }
 
-    .mirror-dropdown { position: relative; }
-    .btn-mirror-trigger {
+    .btn-outline {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 13px 20px;
+      padding: 12px 18px;
       border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      font-size: 14.5px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      font-size: 14px;
       font-weight: 600;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s, transform 0.2s;
+      transition: transform 0.2s, border-color 0.2s;
     }
-    .btn-mirror-trigger:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-outline:hover { transform: translateY(-1px); border-color: var(--ink); }
 
+    /* 下载节点下拉框 */
+    .mirror-dropdown { position: relative; }
     .mirror-menu {
       position: absolute;
-      top: calc(100% + 10px);
-      left: 50%;
-      transform: translateX(-50%) translateY(-6px);
-      width: 264px;
+      top: calc(100% + 8px);
+      left: 0;
+      width: 256px;
       padding: 8px;
-      border-radius: 18px;
-      background: var(--glass);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-lg);
+      border-radius: 16px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      box-shadow: 0 18px 46px rgba(20, 16, 10, 0.18);
       opacity: 0;
+      transform: translateY(-6px);
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 40;
-      text-align: left;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 60;
     }
     .mirror-dropdown.open .mirror-menu {
       opacity: 1;
+      transform: translateY(0);
       pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
     }
-    .mirror-menu-title {
-      padding: 6px 10px 8px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-3);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 6px;
+    .mirror-menu-head {
+      padding: 5px 10px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 5px;
     }
     .mirror-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 11px;
-      border-radius: 11px;
-      font-size: 13.5px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 13px;
       font-weight: 500;
-      transition: background 0.16s;
+      transition: background 0.15s;
     }
-    .mirror-item:hover { background: var(--accent-soft); }
-    .mirror-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .mirror-item:hover { background: var(--paper-tint); }
+    .mirror-item.active { background: var(--violet-soft); color: var(--violet); font-weight: 700; }
     .mirror-item em {
       font-style: normal;
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-3);
+      font-size: 11.5px;
+      color: var(--ink-3);
     }
-    .mirror-item.active em { color: var(--ok); font-weight: 700; }
+    .mirror-item.active em { color: var(--ok); }
 
-    .hero-status {
+    .mirror-status {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--text-3);
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      margin-bottom: 26px;
     }
     .dot-live {
       width: 7px;
@@ -318,625 +485,731 @@
       flex-shrink: 0;
     }
 
-    /* 三机雕塑感真机陈列（干净、零遮挡） */
-    .hero-stage {
-      position: relative;
-      z-index: 1;
-      margin-top: 56px;
+    /* 印刷感节目编排表（Rundown / TOC） */
+    .rundown-box {
+      border-top: 1px solid var(--rule);
+      padding-top: 18px;
     }
-    .phone-fan {
+    .rundown-caption {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--ink-3);
+      margin-bottom: 10px;
+    }
+    .rundown-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 5px 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      transition: color 0.16s;
+    }
+    .rundown-item:hover { color: var(--violet); }
+    .rundown-dots {
+      flex: 1;
+      border-bottom: 1px dotted var(--rule-strong);
+      transform: translateY(-3px);
+    }
+    .rundown-ts {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+
+    /* 右页：Braun 扬声器微孔底纹 + 双机实拍图版 */
+    .col-right {
+      background-color: var(--paper-tint);
+      background-image: radial-gradient(var(--rule-strong) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .plate-stage {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0;
-      padding: 12px 0 8px;
+      min-height: 440px;
+      margin: 8px 0 12px;
     }
-    .device-frame {
-      position: relative;
-      border-radius: 42px;
-      padding: 9px;
-      background: linear-gradient(160deg, #2C2A35, #121117);
-      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    .plate-phone {
+      border-radius: 36px;
+      padding: 8px;
+      background: #1B1A19;
+      box-shadow: 0 24px 52px rgba(20, 16, 10, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.14);
       cursor: zoom-in;
-      transition: transform 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s ease;
+      transition: transform 0.3s cubic-bezier(.22,1,.36,1);
     }
-    .device-frame img {
-      border-radius: 34px;
+    .plate-phone img {
+      border-radius: 29px;
       width: 100%;
       aspect-ratio: 9 / 19.6;
       object-fit: cover;
       background: #000;
     }
-    .fan-center {
-      width: 274px;
-      z-index: 3;
-    }
-    .fan-left,
-    .fan-right {
-      width: 236px;
+    .plate-phone.front {
+      width: 214px;
       z-index: 2;
-      opacity: 0.94;
+      transform: translateX(-28px) rotate(-2deg);
     }
-    .fan-left {
-      transform: translateX(30px) translateY(20px) rotate(-5deg);
+    .plate-phone.back {
+      width: 194px;
+      z-index: 1;
+      transform: translateX(-6px) translateY(22px) rotate(3deg);
+      margin-left: -42px;
     }
-    .fan-right {
-      transform: translateX(-30px) translateY(20px) rotate(5deg);
-    }
-    .fan-center:hover { transform: translateY(-6px); }
-    .fan-left:hover { transform: translateX(22px) translateY(10px) rotate(-3deg); z-index: 4; }
-    .fan-right:hover { transform: translateX(-22px) translateY(10px) rotate(3deg); z-index: 4; }
+    .plate-phone.front:hover { transform: translateX(-28px) translateY(-6px) rotate(-1deg); }
+    .plate-phone.back:hover { transform: translateX(4px) translateY(10px) rotate(2deg); z-index: 3; }
 
-    /* ==================== 通用分区标题 ==================== */
-    section.block {
-      padding: 80px 0;
-    }
-    .section-intro {
+    .plate-caption {
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      color: var(--ink-3);
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 44px;
-    }
-    .eyebrow {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .section-intro h2 {
-      font-size: clamp(28px, 3.8vw, 42px);
-      font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: -0.03em;
-      margin-bottom: 12px;
-    }
-    .section-intro p {
-      font-size: 16px;
-      color: var(--text-2);
+      margin-top: 8px;
     }
 
-    /* ==================== 3. 播客演播室 · 交互播控剧场（页面内独立剧场，不遮挡任何内容） ==================== */
-    .studio-theater {
-      position: relative;
-      border-radius: 32px;
-      overflow: hidden;
-      background: linear-gradient(135deg, #1E1136 0%, #2C1452 46%, #13111E 100%);
-      color: #F7F5FC;
-      padding: 44px 44px;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    /* ==================== CH 01：Braun / Hi-Fi 桌面播客调频台（实体硬件交互） ==================== */
+    .deck-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) 260px;
+      gap: 36px;
+      align-items: center;
+      margin-top: 26px;
     }
-    .studio-theater::before {
+    .hardware-chassis {
+      background: var(--chassis);
+      border: 1px solid var(--rule-strong);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 10px 28px rgba(20, 16, 10, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* 硬件上排：旋转铝合金磁带轮盘 + 模拟频段刻度 + VU 电平表 */
+    .deck-top-bay {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .reel-well {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+    .reel-disc {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #272523 0deg, #3D3A36 60deg, #1E1C1A 120deg, #3A3733 210deg, #1D1B19 300deg, #272523 360deg);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      animation: spinReel 9s linear infinite;
+      animation-play-state: paused;
+    }
+    .hardware-chassis.playing .reel-disc {
+      animation-play-state: running;
+    }
+    @keyframes spinReel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .reel-spokes {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.26);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .reel-spokes::before,
+    .reel-spokes::after {
       content: "";
       position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(560px 380px at 16% 18%, rgba(216, 86, 255, 0.24), transparent 65%),
-        radial-gradient(500px 360px at 84% 82%, rgba(125, 34, 236, 0.26), transparent 68%);
-      pointer-events: none;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
     }
-    .theater-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) 268px;
-      gap: 44px;
-      align-items: center;
+    .reel-spokes::before { top: 8px; }
+    .reel-spokes::after { bottom: 8px; }
+    .reel-hub {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--violet);
+      border: 3px solid var(--paper);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
     }
 
-    /* 左侧：播客控制台 + 剧集章节列表 */
-    .deck-top {
+    /* 模拟玻璃频率窗 */
+    .dial-window {
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    .dial-meta {
       display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 24px;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
     }
-    .deck-cover {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      flex-shrink: 0;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
-    }
-    .deck-meta { min-width: 0; flex: 1; }
-    .deck-ep-label {
+    .dial-freq {
       font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: #D89BFF;
-      letter-spacing: 0.06em;
-      margin-bottom: 4px;
-    }
-    .deck-title {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      line-height: 1.25;
+      color: var(--ink);
+    }
+    .dial-freq small {
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-left: 4px;
+    }
+    .dial-state {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--vermilion);
+      font-weight: 700;
+    }
+    .dial-ruler {
+      position: relative;
+      height: 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      background-image: repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px 12px);
+      background-size: 100% 6px;
+      background-position: bottom;
+      background-repeat: no-repeat;
+    }
+    .dial-ruler span {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-3);
+      background: var(--paper);
+      padding: 0 3px;
+    }
+    .dial-needle {
+      position: absolute;
+      top: 0;
+      bottom: -2px;
+      left: 16%;
+      width: 2.5px;
+      background: var(--vermilion);
+      border-radius: 2px;
+      transition: left 0.42s cubic-bezier(.22,1,.36,1);
+    }
+    .dial-needle::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      width: 8.5px;
+      height: 8.5px;
+      border-radius: 50%;
+      background: var(--vermilion);
+    }
+
+    /* 模拟 VU 电平条 */
+    .vu-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .vu-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-3);
+      width: 22px;
+    }
+    .vu-bars {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(20, 1fr);
+      gap: 3px;
+      height: 8px;
+    }
+    .vu-bars i {
+      display: block;
+      border-radius: 2px;
+      background: var(--rule);
+      transition: background 0.14s;
+    }
+    .vu-bars i.lit { background: var(--ink); }
+    .vu-bars i.lit.hi { background: var(--violet); }
+    .vu-bars i.lit.peak { background: var(--vermilion); }
+
+    /* 当前节目说明 */
+    .deck-notes h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
       margin-bottom: 4px;
     }
-    .deck-sub {
+    .deck-notes p {
       font-size: 14px;
-      color: rgba(245, 242, 255, 0.72);
+      color: var(--ink-2);
     }
 
-    /* 播客声波条 + 进度条 + 播控按钮 */
-    .player-panel {
-      padding: 20px 22px;
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      margin-bottom: 22px;
-    }
-    .wave-bars {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      height: 36px;
-      margin-bottom: 14px;
-    }
-    .wave-bars i {
-      display: block;
-      flex: 1;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.24);
-      height: var(--h, 30%);
-      transition: background 0.25s ease, transform 0.25s ease;
-    }
-    .wave-bars i.played {
-      background: linear-gradient(180deg, #E5A5FF, #9B3CF8);
-    }
-    .player-panel.playing .wave-bars i.played {
-      animation: wavePulse 1.1s ease-in-out infinite alternate;
-      animation-delay: var(--d, 0s);
-    }
-    @keyframes wavePulse {
-      0% { transform: scaleY(0.68); }
-      100% { transform: scaleY(1.18); }
-    }
-    .progress-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.62);
-      margin-bottom: 14px;
-    }
-    .transport-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .transport-center {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .tr-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
+    /* 物理波段预设键（4 颗） */
+    .preset-row {
       display: grid;
-      place-items: center;
-      color: rgba(255, 255, 255, 0.86);
-      font-size: 12.5px;
-      font-weight: 700;
-      transition: background 0.18s, transform 0.15s;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
     }
-    .tr-btn:hover { background: rgba(255, 255, 255, 0.12); }
-    .tr-btn:active { transform: scale(0.92); }
-    .tr-play {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      color: #5B14B8;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
-      transition: transform 0.18s;
-    }
-    .tr-play:hover { transform: scale(1.06); }
-    .speed-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      transition: background 0.18s;
-    }
-    .speed-pill:hover { background: rgba(255, 255, 255, 0.22); }
-    .ambient-tip {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.58);
-    }
-
-    /* 剧集章节切换条 */
-    .chapter-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .chapter-btn {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.10);
+    .preset-key {
+      padding: 10px 10px;
+      border-radius: 10px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
       text-align: left;
-      transition: background 0.2s, border-color 0.2s;
+      box-shadow: 0 2px 0 var(--rule-strong);
+      transition: transform 0.12s, box-shadow 0.12s, border-color 0.18s, background 0.18s;
     }
-    .chapter-btn:hover { background: rgba(255, 255, 255, 0.11); }
-    .chapter-btn.active {
-      background: rgba(184, 92, 255, 0.24);
-      border-color: rgba(216, 155, 255, 0.56);
+    .preset-key:hover { border-color: var(--ink); }
+    .preset-key.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+      transform: translateY(2px);
+      box-shadow: 0 0 0 transparent;
     }
-    .ch-ts {
+    .preset-key small {
+      display: block;
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #D89BFF;
-      flex-shrink: 0;
+      font-size: 10px;
+      opacity: 0.65;
+      margin-bottom: 2px;
     }
-    .ch-name {
-      font-size: 13.5px;
+    .preset-key span {
+      display: block;
+      font-size: 12.5px;
       font-weight: 600;
-      color: #FFFFFF;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* 右侧同步真机 */
-    .theater-phone {
-      width: 268px;
-      margin: 0 auto;
-    }
-    .theater-phone img {
-      transition: opacity 0.22s ease;
-    }
-
-    /* ==================== 4. 极简 Bento 核心特性网格 ==================== */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-    }
-    .bento-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 32px 32px 0;
-      box-shadow: var(--shadow-sm);
+    /* 物理播放控制栏 */
+    .deck-controls {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      overflow: hidden;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
     }
-    .bento-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
+    .transport-keys {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .bento-head {
-      margin-bottom: 24px;
-    }
-    .bento-kicker {
+    .hw-key {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .bento-card h3 {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-    .bento-card p {
-      font-size: 14.5px;
-      color: var(--text-2);
-      line-height: 1.65;
-    }
-    .bento-toggle {
+      color: var(--ink);
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.16s, border-color 0.16s;
+    }
+    .hw-key:hover { border-color: var(--ink); }
+    .hw-key.primary {
+      background: var(--violet);
+      border-color: var(--violet);
+      color: #fff;
+      padding: 0 20px;
+    }
+    .hw-key.primary:hover { opacity: 0.92; }
+    .deck-hint {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+
+    .monitor-frame {
+      width: 248px;
+      margin: 0 auto;
+    }
+    .monitor-frame img { transition: opacity 0.2s ease; }
+
+    /* ==================== CH 02：瑞士声学与光学规格表 ==================== */
+    .optics-layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 38px;
+      align-items: center;
+      margin: 26px 0 34px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .optics-preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .seg-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
       padding: 4px;
       border-radius: 999px;
-      background: var(--surface-tint);
-      border: 1px solid var(--border);
-      margin-top: 16px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+      margin-bottom: 20px;
     }
-    .bento-toggle button {
+    .seg-bar button {
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
-      color: var(--text-2);
-      transition: all 0.2s;
+      color: var(--ink-2);
+      transition: all 0.18s;
     }
-    .bento-toggle button.active {
-      background: var(--surface);
-      color: var(--accent);
-      box-shadow: var(--shadow-sm);
-    }
-    .bento-visual {
-      width: 240px;
-      margin: 0 auto;
-      padding: 8px 8px 0;
-      border-radius: 34px 34px 0 0;
-      background: #17161E;
-      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.12);
-      cursor: zoom-in;
-    }
-    .bento-visual img {
-      width: 100%;
-      height: 270px;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 26px 26px 0 0;
-      transition: opacity 0.22s ease;
-    }
-    .bento-visual.bottom-crop {
-      margin: 0 auto 24px;
-      padding: 0 8px 8px;
-      border-radius: 0 0 34px 34px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
-    }
-    .bento-visual.bottom-crop img {
-      border-radius: 0 0 26px 26px;
-      object-position: bottom center;
+    .seg-bar button.active {
+      background: var(--ink);
+      color: var(--paper);
     }
 
-    /* 分类胶囊条（简洁克制，无眩晕跑马灯） */
-    .cat-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
+    .spec-table {
+      border-top: 1px solid var(--rule);
     }
-    .cat-pill {
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #fff;
+    .spec-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+    }
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--violet);
+    }
+    .spec-val strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 2px;
+    }
+    .spec-val span {
+      font-size: 13.5px;
+      color: var(--ink-2);
     }
 
-    /* ==================== 5. 实机画廊 ==================== */
-    .gallery-filters {
+    /* 33 大官方分类 · 双向联动频带（自动反向漂移 + 随纵向滚动左右联动） */
+    .cat-band {
+      margin: 0 -44px 32px;
+      padding: 18px 0 22px;
+      background: var(--paper-tint);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    }
+    .cat-band-head {
+      padding: 0 44px 14px;
       display: flex;
-      justify-content: center;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+    }
+    .cat-track-row {
+      overflow: hidden;
+      padding: 5px 0;
+    }
+    .cat-track-shift {
+      will-change: transform;
+      transition: transform 0.12s ease-out;
+    }
+    .cat-track {
+      display: flex;
+      gap: 10px;
+      width: max-content;
+      animation: catDriftLeft 44s linear infinite;
+    }
+    .cat-track.reverse {
+      animation: catDriftRight 48s linear infinite;
+    }
+    .cat-band:hover .cat-track {
+      animation-play-state: paused;
+    }
+    @keyframes catDriftLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes catDriftRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .cat-chip-live {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 28px;
-      flex-wrap: wrap;
-    }
-    .filter-btn {
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-2);
-      transition: all 0.2s;
-    }
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
       color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      user-select: none;
     }
-    .gallery-grid {
+    .cat-chip-live small {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.78;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* 下半部：三栏细线特性表 */
+    .three-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--rule);
+    }
+    .tri-cell {
+      padding: 26px 24px 8px 0;
+    }
+    .tri-cell + .tri-cell {
+      padding-left: 24px;
+      border-left: 1px solid var(--rule);
+    }
+    .tri-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+    .tri-cell h3 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .tri-cell p {
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.72;
+    }
+    .cat-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .cat-tag {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+      color: var(--ink-2);
+    }
+
+    /* ==================== CH 03：实机底片印样画廊（Contact Sheet） ==================== */
+    .contact-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .contact-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 18px;
     }
-    .shot-card {
-      padding: 12px;
-      border-radius: 22px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      cursor: zoom-in;
+    .frame-card {
       text-align: left;
-      transition: transform 0.24s ease, border-color 0.24s ease;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+      cursor: zoom-in;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
-    .shot-card.hidden { display: none; }
-    .shot-card:hover { transform: translateY(-4px); border-color: var(--accent); }
-    .shot-card img {
+    .frame-card.hidden { display: none; }
+    .frame-card:hover { transform: translateY(-3px); border-color: var(--ink-3); }
+    .frame-index {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-3);
+      margin-bottom: 7px;
+      padding: 0 2px;
+    }
+    .frame-card img {
       width: 100%;
       aspect-ratio: 9 / 19.6;
       object-fit: cover;
-      border-radius: 14px;
-      margin-bottom: 10px;
-      background: #0d0d12;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #0d0d0d;
     }
-    .shot-card strong {
+    .frame-card strong {
       display: block;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 0 4px;
+      padding: 0 2px;
     }
 
-    /* ==================== 6. 下载发行 + 请喝咖啡 ==================== */
-    .release-grid {
+    /* ==================== CH 04：发行签发单 + 请喝咖啡 ==================== */
+    .release-kv {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 24px;
-      align-items: stretch;
-    }
-    .card-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 34px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .ver-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .ver-tag {
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .ver-meta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      padding: 16px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin: 18px 0 20px;
       font-size: 13.5px;
-      color: var(--text-3);
     }
+    .release-kv div span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .release-kv div strong { font-weight: 600; }
+
     .notes-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      font-size: 14.5px;
-      color: var(--text-2);
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink-2);
+      margin-bottom: 24px;
     }
     .notes-list li {
       position: relative;
       padding-left: 16px;
     }
     .notes-list li::before {
-      content: "•";
+      content: "—";
       position: absolute;
       left: 0;
-      color: var(--accent);
-      font-weight: 900;
+      color: var(--ink-3);
     }
-    .release-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .btn-subtle {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      background: var(--surface-tint);
-      border: 1px solid var(--border);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-      transition: border-color 0.2s;
-    }
-    .btn-subtle:hover { border-color: var(--accent); color: var(--accent); }
 
-    .coffee-panel {
+    .coffee-leaf {
+      background: var(--paper-tint);
       align-items: center;
+      justify-content: center;
       text-align: center;
     }
-    .donate-tabs {
-      display: inline-flex;
-      padding: 4px;
-      border-radius: 999px;
-      background: var(--surface-tint);
-      border: 1px solid var(--border);
-    }
-    .donate-tabs button {
-      padding: 7px 18px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-2);
-      transition: all 0.2s;
-    }
-    .donate-tabs button.active {
-      background: var(--surface);
-      color: var(--accent);
-      box-shadow: var(--shadow-sm);
-    }
-    .qr-box {
-      width: 204px;
-      height: 204px;
-      padding: 12px;
-      border-radius: 22px;
-      background: #FFFFFF;
-      border: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-    }
-    .qr-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
-    .coffee-title { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
-    .coffee-sub { font-size: 13.5px; color: var(--text-2); max-width: 270px; }
-
-    /* ==================== 7. 清爽页脚 + 动态同系列注册中心 ==================== */
-    .site-footer {
-      border-top: 1px solid var(--border);
-      padding: 42px 0 48px;
-      margin-top: 24px;
-    }
-    .footer-inner {
+    .donate-box {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
-      text-align: center;
+      gap: 16px;
+      max-width: 300px;
     }
-    .suite-links {
+    .qr-frame {
+      width: 204px;
+      height: 204px;
+      padding: 12px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 1px solid var(--rule);
+      box-shadow: 0 12px 30px rgba(20, 16, 10, 0.08);
+    }
+    .qr-frame img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+    .donate-title { font-family: var(--font-serif); font-size: 20px; font-weight: 700; }
+    .donate-sub { font-size: 13.5px; color: var(--ink-2); }
+
+    /* ==================== 版权页 Colophon（动态接入 apple-suite） ==================== */
+    .colophon {
+      text-align: center;
+      padding: 18px 16px 6px;
+      color: var(--ink-3);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .colophon .orn {
+      letter-spacing: 0.4em;
+      font-size: 11px;
+      opacity: 0.65;
+    }
+    .footer-links,
+    .series-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 10px;
+      gap: 8px 16px;
     }
-    .suite-links a {
-      padding: 8px 16px;
+    .footer-links a:hover,
+    .series-bar a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+    .series-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-2);
-      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      color: var(--ink-2);
     }
-    .suite-links a:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-1px);
-    }
-    .footer-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 16px;
-      font-size: 13px;
-      color: var(--text-3);
-    }
-    .footer-meta a:hover { color: var(--accent); }
 
     /* ==================== 全屏灯箱 ==================== */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 120;
-      background: rgba(0, 0, 0, 0.86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      z-index: 150;
+      background: rgba(16, 15, 13, 0.88);
+      backdrop-filter: blur(12px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -953,506 +1226,589 @@
     .lb-body img {
       max-height: 82vh;
       max-width: 88vw;
-      border-radius: 24px;
+      border-radius: 22px;
       box-shadow: 0 24px 72px rgba(0, 0, 0, 0.65);
     }
-    .lb-cap { color: rgba(255, 255, 255, 0.9); font-size: 14px; font-weight: 500; }
+    .lb-cap { color: rgba(255, 255, 255, 0.88); font-size: 13.5px; }
     .lb-btn {
       position: fixed;
       width: 42px;
       height: 42px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: #fff;
       font-size: 20px;
       display: grid;
       place-items: center;
-      transition: background 0.2s;
     }
-    .lb-btn:hover { background: var(--accent); }
+    .lb-btn:hover { background: var(--violet); }
     .lb-close { top: 20px; right: 20px; }
     .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
     .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
 
-    /* ==================== 响应式适配 ==================== */
-    @media (max-width: 920px) {
-      .theater-grid,
-      .bento-grid,
-      .release-grid { grid-template-columns: 1fr; }
-      .studio-theater { padding: 30px 22px; }
-      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .fan-left, .fan-right { display: none; }
-      .fan-center { width: 256px; }
+    /* ==================== 响应式 ==================== */
+    @media (max-width: 960px) {
+      .split-two,
+      .deck-grid,
+      .optics-layout,
+      .three-cols { grid-template-columns: 1fr; }
+      .leaf-divider { border-right: none; border-bottom: 1px solid var(--rule); }
+      .tri-cell + .tri-cell { padding-left: 0; border-left: none; border-top: 1px solid var(--rule); }
+      .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .studio-tag { display: none; }
+      .tuner-scale { display: none; }
     }
     @media (max-width: 680px) {
       .nav-links { display: none; }
-      .chapter-list { grid-template-columns: 1fr; }
-      .hero { padding: 48px 0 64px; }
-      section.block { padding: 56px 0; }
+      .leaf, .single-pad { padding: 30px 22px 34px; }
+      .cat-band { margin: 0 -22px 26px; }
+      .cat-band-head { padding: 0 22px 12px; }
+      .deck-top-bay { grid-template-columns: 1fr; justify-items: center; }
+      .preset-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spec-row { grid-template-columns: 1fr; gap: 4px; }
+      .plate-phone.back { display: none; }
+      .plate-phone.front { transform: none; width: 224px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== 极简毛玻璃顶栏 ==================== -->
-  <nav class="site-nav" aria-label="主导航">
-    <div class="nav-inner">
+  <!-- 顶部磨砂悬浮导航胶囊 -->
+  <div class="nav-wrap">
+    <nav class="nav-pill" aria-label="主导航">
       <a class="nav-brand" href="#top">
         <img src="images/icon.svg" alt="Wave Podcasts" />
         <span>播客 · Wave Podcasts</span>
       </a>
-
       <div class="nav-links">
-        <a href="#studio">播控剧场</a>
-        <a href="#features">核心体验</a>
-        <a href="#gallery">实机画廊</a>
-        <a href="#download">下载与赞赏</a>
+        <a href="#deck">桌面调频台</a>
+        <a href="#specs">光学与声场</a>
+        <a href="#contact">实机底片</a>
+        <a href="#release">下载与赞赏</a>
       </div>
+      <a class="nav-cta js-dl-primary" href="https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.0/wave-podcasts-v1.0.0.apk">高速下载</a>
+    </nav>
+  </div>
 
-      <div class="nav-right">
-        <button class="theme-btn" id="themeToggle" type="button" title="切换浅色 / OLED 深色模式" aria-label="切换浅色或深色模式">
-          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-        <a class="nav-cta js-dl-primary" href="https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.0/wave-podcasts-v1.0.0.apk">下载 <span id="navVer">v1.0.0</span></a>
-      </div>
-    </div>
-  </nav>
+  <!-- 右上角演播室波段标签（随滚动同步频道号） -->
+  <button class="studio-tag" id="studioTag" type="button" title="回到顶部">
+    <span class="studio-led"></span>
+    <span class="studio-ch" id="studioCh">CH 00</span>
+  </button>
 
-  <!-- ==================== 1. Apple Keynote 居中首屏 + 三机陈列 ==================== -->
-  <header class="hero" id="top">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="container">
-      <div class="hero-header">
-        <div class="app-icon-wrap">
-          <img src="images/icon.svg" alt="播客 Wave Podcasts 图标" />
+  <main class="edition-wrap">
+
+    <!-- ==================== CH 00：首屏节目单 & 声学图版 ==================== -->
+    <article id="top" class="sheet" data-ch="CH 00">
+      <div class="tuner-strip sheet-top-bar">
+        <span class="tuner-badge"><i></i>ON AIR · WAVE FM</span>
+        <div class="tuner-scale" aria-hidden="true">
+          <span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108 MHz</span>
+          <div class="tuner-needle-static"></div>
         </div>
-        <p class="hero-eyebrow">Wave Podcasts · Android 8.0+</p>
-        <h1>熟悉的苹果播客，<br />原生运行在 Android。</h1>
-        <p class="hero-sub">
-          离屏出血液态玻璃悬浮底座、33 大 Apple 播客官方实时榜单、零依赖 RSS 2.0 与 OPML 订阅、专业变速播控与软件内多线路高速更新。
-        </p>
+        <span id="topSpecTag">ANDROID 8.0+ · v1.0.0</span>
+      </div>
 
-        <div class="hero-actions">
-          <a class="btn-download js-dl-primary" href="https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.0/wave-podcasts-v1.0.0.apk">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/>
-            </svg>
-            <span id="heroDlText">免费高速下载 v1.0.0</span>
-          </a>
-
-          <div class="mirror-dropdown" id="mirrorDropdown">
-            <button class="btn-mirror-trigger" id="mirrorToggle" type="button" aria-expanded="false" aria-controls="mirrorMenu">
-              <span id="mirrorBtnLabel">切换下载节点</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="mirror-menu" id="mirrorMenu" role="menu">
-              <div class="mirror-menu-title" id="mirrorMenuTitle">自动测速国内加速线路 · 27.7 MB</div>
-              <div id="mirrorItems"></div>
+      <div class="split-two">
+        <!-- 左栏：节目宣言 + 下载 + 印刷感节目编排表 -->
+        <div class="leaf leaf-divider col-left">
+          <div>
+            <div class="running-head">
+              <span>WAVE PODCASTS</span>
+              <span>节目单 · PROGRAM</span>
             </div>
-          </div>
-        </div>
 
-        <p class="hero-status">
-          <i class="dot-live"></i>
-          <span id="mirrorStatus">正在自动优选最快国内节点 · 27.7 MB · 免费闭源无广告</span>
-        </p>
-      </div>
-
-      <!-- 干净无遮挡的三机真机陈列 -->
-      <div class="hero-stage">
-        <div class="phone-fan">
-          <div class="device-frame fan-left" data-lb="images/discover_light.png" data-cap="探索页：直连 Apple 播客官方实时榜单与热门节目">
-            <img id="fanLeftImg" src="images/discover_light.png" alt="探索页实机界面" />
-          </div>
-          <div class="device-frame fan-center" data-lb="images/home_light.png" data-cap="主页与待播清单：iOS 26 离屏出血 AGSL 液态玻璃双层悬浮底座">
-            <img id="fanCenterImg" src="images/home_light.png" alt="主页实机界面" />
-          </div>
-          <div class="device-frame fan-right" data-lb="images/now_playing.png" data-cap="全屏氛围播控台：封面动态流光、倍速与睡眠定时">
-            <img id="fanRightImg" src="images/now_playing.png" alt="正在播放实机界面" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- ==================== 2. 播客演播室 · 交互播控剧场 ==================== -->
-    <section class="block" id="studio">
-      <div class="container">
-        <div class="section-intro">
-          <p class="eyebrow">播客演播室 · INTERACTIVE DECK</p>
-          <h2>按播客的节奏，一章章体验。</h2>
-          <p>点击下方播客章节或操控播放键与倍速，右侧真机同步切至对应实拍画面，点击播放还可试听轻柔的演播室环境音。</p>
-        </div>
-
-        <div class="studio-theater">
-          <div class="theater-grid">
-            <div>
-              <div class="deck-top">
-                <img class="deck-cover" src="images/icon.svg" alt="Wave Podcasts 封面" />
-                <div class="deck-meta">
-                  <div class="deck-ep-label" id="deckEpLabel">CHAPTER 01 · 00:00</div>
-                  <h3 class="deck-title" id="deckTitle">离屏出血液态玻璃，滚动自动折叠</h3>
-                  <p class="deck-sub" id="deckSub">静止时双层底座展现迷你播放器与四标签，下滑列表丝滑形变为单行三胶囊。</p>
-                </div>
-              </div>
-
-              <div class="player-panel" id="playerPanel">
-                <div class="wave-bars" id="waveBars" aria-hidden="true"></div>
-                <div class="progress-row">
-                  <span id="deckTimeNow">00:45</span>
-                  <span id="deckTimeRemain">-03:45</span>
-                </div>
-                <div class="transport-row">
-                  <button class="speed-pill" id="speedBtn" type="button" title="切换倍速">1×</button>
-                  <div class="transport-center">
-                    <button class="tr-btn" id="prevChapBtn" type="button" title="上一章节 (-15s)">↺15</button>
-                    <button class="tr-play" id="playBtn" type="button" aria-label="播放或暂停演播室氛围音">
-                      <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    </button>
-                    <button class="tr-btn" id="nextChapBtn" type="button" title="下一章节 (+30s)">↻30</button>
-                  </div>
-                  <span class="ambient-tip" id="ambientTip">点击试听氛围音</span>
-                </div>
-              </div>
-
-              <div class="chapter-list" id="chapterList">
-                <button class="chapter-btn active" data-idx="0" type="button">
-                  <span class="ch-ts">00:00</span>
-                  <span class="ch-name">双层液态玻璃底座</span>
-                </button>
-                <button class="chapter-btn" data-idx="1" type="button">
-                  <span class="ch-ts">01:15</span>
-                  <span class="ch-name">滚动折叠单行三胶囊</span>
-                </button>
-                <button class="chapter-btn" data-idx="2" type="button">
-                  <span class="ch-ts">02:20</span>
-                  <span class="ch-name">节目主页与全量剧集</span>
-                </button>
-                <button class="chapter-btn" data-idx="3" type="button">
-                  <span class="ch-ts">03:30</span>
-                  <span class="ch-name">全屏氛围播控与变速</span>
-                </button>
+            <div class="edition-mark">
+              <img src="images/icon.svg" alt="播客图标" />
+              <div>
+                <span class="t">播客 · Wave Podcasts</span>
+                <span class="s">IOS 26 LIQUID GLASS · OPEN RSS</span>
               </div>
             </div>
 
-            <div class="device-frame theater-phone" id="theaterPhone" title="点击放大查看">
-              <img id="theaterImg" src="images/home_light.png" alt="播控剧场同步实机预览" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+            <h1 class="editorial-h1">好声音，<br/><em>值得被认真听见。</em></h1>
+            <p class="lead">
+              致敬 Apple 播客的克制与声场美学。把离屏出血液态玻璃、33 大官方榜单与原生 RSS 2.0 装进 Android，无账号绑定，静心聆听。
+            </p>
 
-    <!-- ==================== 3. 简洁 2×2 Bento 核心体验 ==================== -->
-    <section class="block" id="features">
-      <div class="container">
-        <div class="section-intro">
-          <p class="eyebrow">核心体验</p>
-          <h2>从液态玻璃到声场底层，完整复刻。</h2>
-          <p>零 Material 3 妥协，纯 Kotlin + Jetpack Compose 逐像素打磨。</p>
-        </div>
-
-        <div class="bento-grid">
-          <!-- Card 1: Liquid Glass Morph -->
-          <article class="bento-card">
-            <div class="bento-head">
-              <div class="bento-kicker">AGSL 硬件级液态玻璃</div>
-              <h3>真通透的边缘折射，而非糊成一片</h3>
-              <p>离屏出血采样彻底消除边界拉丝，4.2–5.4dp 精细微模糊配 13.5dp 曲面边缘折射唇，滚动时底座自动在双层与三胶囊间形变。</p>
-              <div class="bento-toggle" id="glassToggle">
-                <button class="active" data-img="images/home_light.png" type="button">双层展开态</button>
-                <button data-img="images/home_collapsed.png" type="button">折叠三胶囊</button>
-                <button data-img="images/search_glass.png" type="button">搜索栏折射</button>
-              </div>
-            </div>
-            <div class="bento-visual bottom-crop" data-lb="images/home_light.png" id="glassVisual">
-              <img id="glassImg" src="images/home_light.png" alt="液态玻璃底部胶囊形态" />
-            </div>
-          </article>
-
-          <!-- Card 2: 33 Categories & Official Charts -->
-          <article class="bento-card">
-            <div class="bento-head">
-              <div class="bento-kicker">Apple 播客官方接口</div>
-              <h3>实时热榜与 33 大分类色彩探索</h3>
-              <p>直连 Apple Marketing Tools 热门节目榜与 iTunes 全局检索，33 个主题渐变分类卡片一触即达。</p>
-              <div class="cat-pills" aria-label="热门分类">
-                <span class="cat-pill" style="background:#FF2D55">喜剧</span>
-                <span class="cat-pill" style="background:#2563EB">科技</span>
-                <span class="cat-pill" style="background:#EA580C">社会与文化</span>
-                <span class="cat-pill" style="background:#059669">商业</span>
-                <span class="cat-pill" style="background:#7C3AED">艺术</span>
-                <span class="cat-pill" style="background:#DC2626">真案</span>
-                <span class="cat-pill" style="background:#0891B2">科学</span>
-              </div>
-            </div>
-            <div class="bento-visual" data-lb="images/search_light.png">
-              <img src="images/search_light.png" alt="搜索与 33 大分类卡片" />
-            </div>
-          </article>
-
-          <!-- Card 3: Open RSS 2.0 & OPML -->
-          <article class="bento-card">
-            <div class="bento-head">
-              <div class="bento-kicker">开放播客标准</div>
-              <h3>原生零依赖 RSS 2.0 与 OPML 迁移</h3>
-              <p>不强制登录账号，不锁死平台生态。粘贴任意 RSS 订阅链接即可更新剧集，支持标准 OPML 一键导入导出你的全部关注。</p>
-            </div>
-            <div class="bento-visual" data-lb="images/show_detail.png">
-              <img src="images/show_detail.png" alt="节目主页与剧集列表" />
-            </div>
-          </article>
-
-          <!-- Card 4: Library, Offline & In-App Updater -->
-          <article class="bento-card">
-            <div class="bento-head">
-              <div class="bento-kicker">离线畅听与高速更新</div>
-              <h3>完整资料库、后台锁屏与多线程升级</h3>
-              <p>支持单集离线缓存、MediaSession 锁屏与蓝牙耳机控制、0.5×–2.5× 变速不变调，并内置国内 5 节点测速 + 4 线程软件内更新。</p>
-            </div>
-            <div class="bento-visual" data-lb="images/library_light.png">
-              <img src="images/library_light.png" alt="资料库与离线管理" />
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. 实机图集 ==================== -->
-    <section class="block" id="gallery">
-      <div class="container">
-        <div class="section-intro">
-          <p class="eyebrow">实机预览</p>
-          <h2>浅色晴空与 OLED 深色，实机直出。</h2>
-          <p>点击任意画面可全屏放大，支持键盘左右方向键翻看。</p>
-        </div>
-
-        <div class="gallery-filters" id="galleryFilters">
-          <button class="filter-btn active" data-filter="all" type="button">全部画面</button>
-          <button class="filter-btn" data-filter="light" type="button">浅色模式</button>
-          <button class="filter-btn" data-filter="dark" type="button">OLED 深色</button>
-          <button class="filter-btn" data-filter="detail" type="button">播控与设置</button>
-        </div>
-
-        <div class="gallery-grid" id="galleryGrid"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 5. 发行下载与请喝咖啡 ==================== -->
-    <section class="block" id="download">
-      <div class="container">
-        <div class="section-intro">
-          <p class="eyebrow">立即体验</p>
-          <h2>下载安装，开启静心聆听。</h2>
-        </div>
-
-        <div class="release-grid">
-          <div class="card-panel">
-            <div>
-              <div class="ver-row">
-                <span class="ver-tag" id="verTag">v1.0.0 正式版</span>
-                <span class="ver-meta" id="verMeta">27.7 MB · Android 8.0+ · 2026-12-24</span>
-              </div>
-              <h3 style="font-size:21px;font-weight:700;margin-bottom:16px;">本版更新亮点</h3>
-              <ul class="notes-list" id="releaseNotes">
-                <li>1:1 复刻 Apple Podcasts iOS 26 界面、电光紫视觉体系与完整交互</li>
-                <li>离屏出血采样 AGSL 液态玻璃引擎，悬浮底座随滚动自动形变</li>
-                <li>接入 Apple 播客官方实时榜单、全局搜索与零依赖 RSS 2.0 / OPML</li>
-                <li>后台 MediaSession 锁屏播控、0.5×–2.5× 变速、睡眠定时与离线下载</li>
-                <li>内置国内 5 节点测速 + 4 线程软件内高速更新与咖啡赞赏支持</li>
-              </ul>
-            </div>
-
-            <div class="release-actions">
-              <a class="btn-download js-dl-primary" href="https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.0/wave-podcasts-v1.0.0.apk">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
-                <span id="bottomDlText">使用优选线路下载</span>
+            <div class="hero-actions">
+              <a class="btn-ink js-dl-primary" href="https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.0/wave-podcasts-v1.0.0.apk">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span id="heroDlText">免费高速下载</span>
               </a>
-              <a class="btn-subtle" id="releasesLink" href="https://github.com/cndichengyu/wave-podcasts/releases" target="_blank" rel="noopener">全部版本 ↗</a>
-              <a class="btn-subtle" href="update.json" target="_blank" rel="noopener">update.json</a>
+
+              <div class="mirror-dropdown" id="mirrorDropdown">
+                <button class="btn-outline" id="mirrorToggle" type="button" aria-expanded="false">
+                  <span id="mirrorBtnLabel">切换下载节点</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="mirror-menu" id="mirrorMenu" role="menu">
+                  <div class="mirror-menu-head" id="mirrorMenuHead">国内加速节点自动测速 · 27.7 MB</div>
+                  <div id="mirrorItems"></div>
+                </div>
+              </div>
+
+              <a class="btn-outline" href="#deck">进入调频台</a>
+            </div>
+
+            <p class="mirror-status">
+              <i class="dot-live"></i>
+              <span id="mirrorStatus">正在自动优选最快国内节点…</span>
+            </p>
+          </div>
+
+          <div class="rundown-box">
+            <div class="rundown-caption">本 期 编 排 · RUNDOWN</div>
+            <a class="rundown-item" href="#deck"><span>01 · 桌面播客调频台与实机联动</span><span class="rundown-dots"></span><span class="rundown-ts">00:00</span></a>
+            <a class="rundown-item" href="#specs"><span>02 · 离屏出血液态玻璃与声场规格</span><span class="rundown-dots"></span><span class="rundown-ts">01:20</span></a>
+            <a class="rundown-item" href="#contact"><span>03 · 浅色与深色实机底片印样</span><span class="rundown-dots"></span><span class="rundown-ts">02:45</span></a>
+            <a class="rundown-item" href="#release"><span>04 · 发行签发单与请喝咖啡</span><span class="rundown-dots"></span><span class="rundown-ts">04:10</span></a>
+          </div>
+        </div>
+
+        <!-- 右栏：声学微孔底纹 + 双机实拍图版 -->
+        <div class="leaf col-right">
+          <div class="running-head">
+            <span>图版 · PLATE I</span>
+            <span>主页与沉浸播控</span>
+          </div>
+
+          <div class="plate-stage">
+            <div class="plate-phone front" data-lb="images/home_light.png" data-cap="主页待播清单与悬浮双层液态玻璃底座">
+              <img src="images/home_light.png" alt="主页待播清单实机界面" />
+            </div>
+            <div class="plate-phone back" data-lb="images/now_playing.png" data-cap="全屏沉浸式播控台：封面流光与专业音频控件">
+              <img src="images/now_playing.png" alt="全屏沉浸式播控台实机界面" />
             </div>
           </div>
 
-          <div class="card-panel coffee-panel" id="coffee">
-            <div class="donate-tabs" id="donateTabs">
+          <div class="plate-caption">通透玻璃折射与封面氛围声场，在掌间自然铺展</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== CH 01：Braun / Hi-Fi 桌面播客调频台 ==================== -->
+    <article id="deck" class="sheet" data-ch="CH 01">
+      <div class="single-pad">
+        <div class="running-head">
+          <span>CH 01 · 桌面播客调频台</span>
+          <span>BROADCAST CONSOLE</span>
+        </div>
+
+        <div style="max-width:640px;">
+          <div class="kicker">CHANNEL 01</div>
+          <h2 class="editorial-h2">拨动波段，直击四个核心画面</h2>
+          <p class="lead">
+            按下下方实体波段键，模拟指针滑向对应频率，右侧真机同步切至实拍画面；按下播放键可驱动铝合金磁带轮盘旋转，并试听轻柔的演播室环境音。
+          </p>
+        </div>
+
+        <div class="deck-grid">
+          <div class="hardware-chassis" id="hardwareDeck">
+            <div class="deck-top-bay">
+              <!-- 旋转磁带轮盘 -->
+              <div class="reel-well" aria-hidden="true">
+                <div class="reel-disc" id="reelDisc">
+                  <div class="reel-spokes">
+                    <div class="reel-hub"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 模拟玻璃频率窗 + 实时 VU 电平表 -->
+              <div class="dial-window">
+                <div class="dial-meta">
+                  <div class="dial-freq"><span id="dialFreq">88.5</span><small>MHz · FM</small></div>
+                  <span class="dial-state" id="dialState">STANDBY</span>
+                </div>
+                <div class="dial-ruler">
+                  <span>88</span><span>94</span><span>99</span><span>105</span><span>108</span>
+                  <div class="dial-needle" id="dialNeedle"></div>
+                </div>
+                <div class="vu-row">
+                  <span class="vu-label">VU</span>
+                  <div class="vu-bars" id="vuBars" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="deck-notes">
+              <h3 id="deckTitle">双层液态玻璃底座：待播与导航共生</h3>
+              <p id="deckDesc">静止时展开迷你播放器与四标签页，底部专辑封面穿过玻璃时保留清晰色彩晕染与轮廓细节。</p>
+            </div>
+
+            <div class="preset-row" id="presetRow">
+              <button class="preset-key active" data-idx="0" type="button">
+                <small>FM 88.5</small>
+                <span>双层玻璃底座</span>
+              </button>
+              <button class="preset-key" data-idx="1" type="button">
+                <small>FM 94.2</small>
+                <span>折叠三胶囊</span>
+              </button>
+              <button class="preset-key" data-idx="2" type="button">
+                <small>FM 98.8</small>
+                <span>节目主页剧集</span>
+              </button>
+              <button class="preset-key" data-idx="3" type="button">
+                <small>FM 104.6</small>
+                <span>全屏氛围播控</span>
+              </button>
+            </div>
+
+            <div class="deck-controls">
+              <div class="transport-keys">
+                <button class="hw-key" id="prevChBtn" type="button" title="上一波段">↺ 15s</button>
+                <button class="hw-key primary" id="playDeckBtn" type="button">▶ 试听氛围音</button>
+                <button class="hw-key" id="nextChBtn" type="button" title="下一波段">↻ 30s</button>
+                <button class="hw-key" id="speedDeckBtn" type="button" title="倍速">1.0×</button>
+              </div>
+              <span class="deck-hint" id="deckHint">CH 1 / 4 · 轻触右侧画面可放大</span>
+            </div>
+          </div>
+
+          <!-- 同步真机监视器 -->
+          <div class="plate-phone monitor-frame" id="deckMonitor" title="点击放大原图">
+            <img id="deckMonitorImg" src="images/home_light.png" alt="调频台同步实机画面" />
+          </div>
+        </div>
+
+        <div class="folio-foot">
+          <span>WAVE PODCASTS · STUDIO CONSOLE</span>
+          <span>— 01 —</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== CH 02：液态玻璃光学与声场规格表 ==================== -->
+    <article id="specs" class="sheet" data-ch="CH 02">
+      <div class="single-pad">
+        <div class="running-head">
+          <span>CH 02 · 光学与声场规格</span>
+          <span>OPTICS &amp; AUDIO SPEC</span>
+        </div>
+
+        <div style="max-width:680px;">
+          <div class="kicker">CHANNEL 02</div>
+          <h2 class="editorial-h2">真正的光学通透，以及不设围墙的开放 RSS</h2>
+          <p class="lead">
+            拒绝糊成一片的假毛玻璃与强制登录的封闭平台。纯 Kotlin + Jetpack Compose 零 Material 3 妥协，从着色器光学管线到音频底层全部自主构建。
+          </p>
+        </div>
+
+        <div class="optics-layout">
+          <div class="optics-preview-wrap">
+            <div class="plate-phone" style="width:236px;" id="opticsPhone" title="点击放大查看">
+              <img id="opticsImg" src="images/home_light.png" alt="液态玻璃光学实机细节" />
+            </div>
+          </div>
+
+          <div>
+            <div class="seg-bar" id="opticsTabs">
+              <button class="active" data-img="images/home_light.png" type="button">浅色展开态</button>
+              <button data-img="images/home_collapsed.png" type="button">折叠三胶囊</button>
+              <button data-img="images/home.png" type="button">OLED 深色</button>
+              <button data-img="images/search_glass.png" type="button">搜索玻璃折射</button>
+            </div>
+
+            <div class="spec-table">
+              <div class="spec-row">
+                <span class="spec-key">BLEED / uPad</span>
+                <div class="spec-val">
+                  <strong>离屏出血背景采样</strong>
+                  <span>胶囊录制背景时自动向外扩展采样区，彻底消除传统边缘 CLAMP 拖影与发灰脏边。</span>
+                </div>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">BLUR 4.2–5.4dp</span>
+                <div class="spec-val">
+                  <strong>精细微模糊 + 13.5dp 边缘弧唇折射</strong>
+                  <span>中心澄澈保留下方封面文字结构，外缘呈现真实物理曲率折射与 -45°/+135° 双对角高光。</span>
+                </div>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">MORPH DOCK</span>
+                <div class="spec-val">
+                  <strong>双层底座 ↔ 单行三胶囊形变</strong>
+                  <span>下滑浏览列表时平滑折叠为导航、搜索与迷你播控三胶囊，把屏幕阅读面积留给内容。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 33 大官方分类双向动态频带 -->
+        <div class="cat-band" id="catBand" aria-label="33 大播客分类频带">
+          <div class="cat-band-head">
+            <span>ALL-BAND DIRECTORY · 33 CATEGORIES</span>
+            <span>双向声道 · 随滚动左右联动</span>
+          </div>
+          <div class="cat-track-row">
+            <div class="cat-track-shift" id="catShift1">
+              <div class="cat-track" id="catTrack1"></div>
+            </div>
+          </div>
+          <div class="cat-track-row">
+            <div class="cat-track-shift" id="catShift2">
+              <div class="cat-track reverse" id="catTrack2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="three-cols">
+          <div class="tri-cell">
+            <div class="tri-num">SPEC 01 · DISCOVERY</div>
+            <h3>Apple 实时榜单与 33 大分类</h3>
+            <p>直连 Apple Marketing Tools 热门节目榜、单集榜与 iTunes 全局检索，内置 33 个官方播客分类频道与色彩梯度卡片。</p>
+          </div>
+
+          <div class="tri-cell">
+            <div class="tri-num">SPEC 02 · OPEN STANDARD</div>
+            <h3>零依赖 RSS 2.0 &amp; OPML</h3>
+            <p>内置原生 XML 解析器，粘贴任意独立播客 RSS 链接即可直接更新剧集；支持标准 OPML 一键导入与导出备份，你的订阅永远属于自己。</p>
+          </div>
+
+          <div class="tri-cell">
+            <div class="tri-num">SPEC 03 · PLAYBACK</div>
+            <h3>专业音频引擎与离线畅听</h3>
+            <p>前台音频服务无缝对接 MediaSession 锁屏与蓝牙线控；支持 0.5×–2.5× 变速不变调、时间戳章节跳转、睡眠定时与单集离线缓存。</p>
+          </div>
+        </div>
+
+        <div class="folio-foot">
+          <span>ZERO MATERIAL 3 · KOTLIN + COMPOSE</span>
+          <span>— 02 —</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== CH 03：实机底片印样画廊（Contact Sheet） ==================== -->
+    <article id="contact" class="sheet" data-ch="CH 03">
+      <div class="single-pad">
+        <div class="running-head">
+          <span>CH 03 · 实机底片印样</span>
+          <span>CONTACT SHEET · 12 FRAMES</span>
+        </div>
+
+        <div class="contact-head">
+          <div>
+            <div class="kicker">CHANNEL 03</div>
+            <h2 class="editorial-h2">浅色晴空与 OLED 深色，全套实机直出</h2>
+          </div>
+          <div class="seg-bar" id="contactFilters" style="margin-bottom:0;">
+            <button class="active" data-filter="all" type="button">全部 12 帧</button>
+            <button data-filter="light" type="button">浅色模式</button>
+            <button data-filter="dark" type="button">OLED 深色</button>
+            <button data-filter="detail" type="button">播控与设置</button>
+          </div>
+        </div>
+
+        <div class="contact-grid" id="contactGrid"></div>
+
+        <div class="folio-foot">
+          <span>CLICK ANY FRAME TO INSPECT · ← / → TO NAVIGATE</span>
+          <span>— 03 —</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== CH 04：发行签发单 + 请喝咖啡 ==================== -->
+    <article id="release" class="sheet" data-ch="CH 04">
+      <div class="split-two">
+        <div class="leaf leaf-divider">
+          <div>
+            <div class="running-head">
+              <span>CH 04 · 发行签发单</span>
+              <span>RELEASE SHEET</span>
+            </div>
+
+            <div class="kicker">EDITION RELEASE</div>
+            <h2 class="editorial-h2">下载安装，静心收听</h2>
+
+            <div class="release-kv">
+              <div><span>VERSION</span><strong id="relVer">v1.0.0 正式版</strong></div>
+              <div><span>PACKAGE SIZE</span><strong id="relSize">27.7 MB</strong></div>
+              <div><span>REQUIREMENT</span><strong>Android 8.0 – 16</strong></div>
+              <div><span>UPDATER</span><strong>5 节点测速 + 4 线程分片</strong></div>
+            </div>
+
+            <ul class="notes-list" id="releaseNotes">
+              <li>1:1 复刻 Apple Podcasts iOS 26 界面、电光紫视觉体系与完整交互</li>
+              <li>离屏出血采样 AGSL 液态玻璃引擎，悬浮底座随滚动自动形变</li>
+              <li>接入 Apple 播客官方实时榜单、全局搜索与零依赖 RSS 2.0 / OPML</li>
+              <li>后台 MediaSession 锁屏播控、0.5×–2.5× 变速、睡眠定时与离线下载</li>
+              <li>内置国内多线路软件内高速更新与咖啡赞赏支持</li>
+            </ul>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a class="btn-ink js-dl-primary" href="https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.0/wave-podcasts-v1.0.0.apk">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span id="bottomDlText">免费高速下载</span>
+              </a>
+              <a class="btn-outline" id="releasesLink" href="https://github.com/cndichengyu/wave-podcasts/releases" target="_blank" rel="noopener">全部版本 ↗</a>
+            </div>
+          </div>
+
+          <div class="folio-foot">
+            <span>闭源免费发布 · ZERO ADS</span>
+            <span>— 04 —</span>
+          </div>
+        </div>
+
+        <div class="leaf coffee-leaf" id="coffee">
+          <div class="donate-box">
+            <div class="seg-bar" id="donateTabs" style="margin-bottom:0;">
               <button class="active" data-ch="wechat" type="button">微信支付</button>
               <button data-ch="alipay" type="button">支付宝</button>
             </div>
-            <div class="qr-box">
+            <div class="qr-frame">
               <img id="donateQrImg" src="images/qr_wechat.png" alt="微信赞赏收款码" />
             </div>
-            <div>
-              <div class="coffee-title">请开发者喝杯咖啡 ☕</div>
-              <p class="coffee-sub" id="donateHint">免费闭源无广告 · 微信扫一扫随心支持持续打磨更多 Apple 风格原生应用</p>
-            </div>
+            <div class="donate-title">请开发者喝杯咖啡 ☕</div>
+            <p class="donate-sub" id="donateHint">免费无广告 · 微信扫一扫随心支持持续打磨更多 Apple 风格原生应用</p>
           </div>
         </div>
       </div>
-    </section>
+    </article>
+
+    <!-- ==================== 版权页 Colophon（统一动态注册中心驱动） ==================== -->
+    <footer class="colophon">
+      <div class="orn">❖ ❖ ❖</div>
+      <div class="footer-links">
+        <a href="https://github.com/cndichengyu/wave-podcasts" target="_blank" rel="noopener">GitHub 项目页</a>
+        <a href="https://github.com/cndichengyu/wave-podcasts/releases" target="_blank" rel="noopener">全部版本</a>
+        <a href="update.json" target="_blank" rel="noopener">update.json</a>
+        <a href="https://cndichengyu.github.io/apple-suite/" target="_blank" rel="noopener">全系列合集 ↗</a>
+      </div>
+      <div class="series-bar" data-suite-links data-current="wave-podcasts" data-format="short" aria-label="同系列作品">
+        <span class="series-label">同系列</span>
+        <a href="https://cndichengyu.github.io/memo-notes/" target="_blank" rel="noopener">备忘录</a>
+        <a href="https://cndichengyu.github.io/folio-books/" target="_blank" rel="noopener">图书</a>
+        <a href="https://cndichengyu.github.io/atlas-maps/" target="_blank" rel="noopener">地图</a>
+        <a href="https://cndichengyu.github.io/ios-keyboard/" target="_blank" rel="noopener">输入法</a>
+        <a href="https://cndichengyu.github.io/atmos-weather/" target="_blank" rel="noopener">天气</a>
+      </div>
+      <p>播客 · Wave Podcasts — 致敬好声音与静心聆听。</p>
+    </footer>
+
   </main>
 
-  <!-- ==================== 6. 动态同系列页脚 ==================== -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="suite-links" data-suite-links data-current="wave-podcasts" data-format="full" aria-label="同系列作品">
-        <a href="https://cndichengyu.github.io/memo-notes/" target="_blank" rel="noopener noreferrer">备忘录 · Memo Notes</a>
-        <a href="https://cndichengyu.github.io/folio-books/" target="_blank" rel="noopener noreferrer">图书 · Folio Books</a>
-        <a href="https://cndichengyu.github.io/atlas-maps/" target="_blank" rel="noopener noreferrer">地图 · Atlas Maps</a>
-        <a href="https://cndichengyu.github.io/ios-keyboard/" target="_blank" rel="noopener noreferrer">输入法 · iOS Keyboard</a>
-        <a href="https://cndichengyu.github.io/atmos-weather/" target="_blank" rel="noopener noreferrer">天气 · Atmos Weather</a>
-      </div>
-
-      <div class="footer-meta">
-        <a href="https://github.com/cndichengyu/wave-podcasts" target="_blank" rel="noopener">GitHub 项目页</a>
-        <span>·</span>
-        <a href="https://github.com/cndichengyu/wave-podcasts/releases" target="_blank" rel="noopener">全部版本</a>
-        <span>·</span>
-        <a href="https://cndichengyu.github.io/apple-suite/" target="_blank" rel="noopener">同系列合集 ↗</a>
-        <span>·</span>
-        <span>© 2026 cndichengyu · 与 Apple Inc. 无官方隶属关系</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- 全屏大图灯箱 -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="实机原图预览">
+  <!-- 全屏底片灯箱 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="实机原图放大">
     <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="关闭">×</button>
-    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一帧">‹</button>
     <div class="lb-body">
       <img id="lbImg" src="" alt="实机原图" />
       <div class="lb-cap" id="lbCap"></div>
     </div>
-    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一张">›</button>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一帧">›</button>
   </div>
 
-  <!-- 统一动态同系列注册脚本 -->
+  <!-- 单文件统一动态同系列注册脚本 -->
   <script defer src="https://cndichengyu.github.io/apple-suite/suite.js"></script>
 
   <script>
     (function () {
-      /* 1. 浅色 / OLED 深色切换 */
-      var htmlEl = document.documentElement;
-      var themeToggle = document.getElementById('themeToggle');
-      var themeIcon = document.getElementById('themeIcon');
-      var fanLeftImg = document.getElementById('fanLeftImg');
-      var fanCenterImg = document.getElementById('fanCenterImg');
+      /* 1. 右上角演播室波段指示牌随滚动切换 */
+      var studioTag = document.getElementById('studioTag');
+      var studioCh = document.getElementById('studioCh');
+      var sheets = Array.prototype.slice.call(document.querySelectorAll('.sheet[data-ch]'));
+      window.addEventListener('scroll', function () {
+        var cur = 'CH 00';
+        var mid = window.innerHeight * 0.38;
+        sheets.forEach(function (s) {
+          if (s.getBoundingClientRect().top <= mid) cur = s.getAttribute('data-ch');
+        });
+        studioCh.textContent = cur;
+      }, { passive: true });
+      studioTag.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-      function applyTheme(mode) {
-        htmlEl.setAttribute('data-theme', mode);
-        try { localStorage.setItem('wave_theme', mode); } catch (_) {}
-        if (mode === 'dark') {
-          themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
-          fanLeftImg.src = 'images/discover.png';
-          fanCenterImg.src = 'images/home.png';
-        } else {
-          themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-          fanLeftImg.src = 'images/discover_light.png';
-          fanCenterImg.src = 'images/home_light.png';
-        }
-      }
-
-      var savedTheme = null;
-      try { savedTheme = localStorage.getItem('wave_theme'); } catch (_) {}
-      if (!savedTheme) {
-        savedTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      applyTheme(savedTheme);
-      themeToggle.addEventListener('click', function () {
-        applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-      });
-
-      /* 2. 播客演播室交互剧场（章节切换 + Web Audio 柔和氛围音 + 倍速） */
-      var chapters = [
+      /* 2. CH 01：Braun / Hi-Fi 桌面播客调频台 */
+      var channels = [
         {
-          label: 'CHAPTER 01 · 00:00',
-          title: '离屏出血液态玻璃，滚动自动折叠',
-          sub: '静止时双层底座展现迷你播放器与四标签，下滑列表丝滑形变为单行三胶囊。',
-          now: '00:45',
-          rem: '-03:45',
-          ratio: 0.22,
+          freq: '88.5',
+          needle: '17%',
+          title: '双层液态玻璃底座：待播与导航共生',
+          desc: '静止时展开迷你播放器与四标签页，底部专辑封面穿过玻璃时保留清晰色彩晕染与轮廓细节。',
           img: 'images/home_light.png'
         },
         {
-          label: 'CHAPTER 02 · 01:15',
-          title: '单行三胶囊，把屏幕还给内容',
-          sub: '向下浏览剧集时弹簧收缩为导航、搜索与迷你播控三颗独立通透胶囊，轻触即刻回弹。',
-          now: '01:35',
-          rem: '-02:55',
-          ratio: 0.44,
+          freq: '94.2',
+          needle: '39%',
+          title: '单行三胶囊：下滑时把屏幕还给内容',
+          desc: '浏览长剧集列表时，双层底座以弹簧曲线收缩为导航、搜索与迷你播控三颗通透胶囊。',
           img: 'images/home_collapsed.png'
         },
         {
-          label: 'CHAPTER 03 · 02:20',
-          title: '节目主页与开放 RSS 全量剧集',
-          sub: '动态提取专辑封面氛围色，支持一键关注、直达最新一集与零依赖 RSS 2.0 源更新。',
-          now: '02:40',
-          rem: '-01:50',
-          ratio: 0.68,
+          freq: '98.8',
+          needle: '61%',
+          title: '节目主页与开放 RSS 全量剧集流',
+          desc: '按节目封面自动提取柔和氛围色，一键关注、立即播放最新一集并完整浏览往期节目。',
           img: 'images/show_detail.png'
         },
         {
-          label: 'CHAPTER 04 · 03:30',
-          title: '全屏氛围播控台与专业音频引擎',
-          sub: '0.5×–2.5× 变速不变调、时间戳章节跳转、睡眠定时与系统 MediaSession 锁屏联动。',
-          now: '03:52',
-          rem: '-00:38',
-          ratio: 0.88,
+          freq: '104.6',
+          needle: '83%',
+          title: '全屏氛围播控台与专业变速引擎',
+          desc: '0.5×–2.5× 变速不变调、后退 15 秒 / 快进 30 秒、睡眠定时与系统锁屏 MediaSession 同步。',
           img: 'images/now_playing.png'
         }
       ];
 
-      var waveBars = document.getElementById('waveBars');
-      var barHeights = [28, 46, 72, 58, 86, 40, 64, 92, 52, 78, 36, 84, 62, 96, 48, 70, 88, 42, 66, 90, 56, 74, 38, 82, 60, 44, 76, 54, 68, 34, 62, 46];
-      barHeights.forEach(function (h, i) {
-        var bar = document.createElement('i');
-        bar.style.setProperty('--h', h + '%');
-        bar.style.setProperty('--d', ((i % 7) * 0.11).toFixed(2) + 's');
-        waveBars.appendChild(bar);
-      });
+      var vuBars = document.getElementById('vuBars');
+      for (var v = 0; v < 20; v++) {
+        var seg = document.createElement('i');
+        if (v >= 17) seg.className = 'peak';
+        else if (v >= 12) seg.className = 'hi';
+        vuBars.appendChild(seg);
+      }
+      var vuSegs = Array.prototype.slice.call(vuBars.querySelectorAll('i'));
+      var vuTimer = null;
 
-      var curChap = 0;
-      var theaterImg = document.getElementById('theaterImg');
-      var deckEpLabel = document.getElementById('deckEpLabel');
+      function setVuLevel(level) {
+        vuSegs.forEach(function (el, idx) {
+          el.classList.toggle('lit', idx < level);
+        });
+      }
+      setVuLevel(5);
+
+      var curCh = 0;
+      var dialFreq = document.getElementById('dialFreq');
+      var dialNeedle = document.getElementById('dialNeedle');
       var deckTitle = document.getElementById('deckTitle');
-      var deckSub = document.getElementById('deckSub');
-      var deckTimeNow = document.getElementById('deckTimeNow');
-      var deckTimeRemain = document.getElementById('deckTimeRemain');
-      var chapterBtns = Array.prototype.slice.call(document.querySelectorAll('#chapterList .chapter-btn'));
+      var deckDesc = document.getElementById('deckDesc');
+      var deckHint = document.getElementById('deckHint');
+      var deckMonitorImg = document.getElementById('deckMonitorImg');
+      var presetKeys = Array.prototype.slice.call(document.querySelectorAll('#presetRow .preset-key'));
 
-      function selectChapter(idx) {
-        curChap = (idx + chapters.length) % chapters.length;
-        var c = chapters[curChap];
-        chapterBtns.forEach(function (b, i) { b.classList.toggle('active', i === curChap); });
-        deckEpLabel.textContent = c.label;
+      function tuneChannel(idx) {
+        curCh = (idx + channels.length) % channels.length;
+        var c = channels[curCh];
+        presetKeys.forEach(function (k, i) { k.classList.toggle('active', i === curCh); });
+        dialFreq.textContent = c.freq;
+        dialNeedle.style.left = c.needle;
         deckTitle.textContent = c.title;
-        deckSub.textContent = c.sub;
-        deckTimeNow.textContent = c.now;
-        deckTimeRemain.textContent = c.rem;
-
-        var bars = waveBars.querySelectorAll('i');
-        var cut = Math.round(bars.length * c.ratio);
-        bars.forEach(function (el, i) { el.classList.toggle('played', i < cut); });
-
-        theaterImg.style.opacity = '0.35';
+        deckDesc.textContent = c.desc;
+        deckHint.textContent = 'CH ' + (curCh + 1) + ' / ' + channels.length + ' · 轻触右侧画面可放大';
+        deckMonitorImg.style.opacity = '0.35';
         setTimeout(function () {
-          theaterImg.src = c.img;
-          theaterImg.style.opacity = '1';
+          deckMonitorImg.src = c.img;
+          deckMonitorImg.style.opacity = '1';
         }, 100);
+        if (!playing) setVuLevel(5 + curCh * 2);
       }
 
-      selectChapter(0);
-      chapterBtns.forEach(function (b) {
-        b.addEventListener('click', function () { selectChapter(Number(b.getAttribute('data-idx'))); });
+      presetKeys.forEach(function (k) {
+        k.addEventListener('click', function () { tuneChannel(Number(k.getAttribute('data-idx'))); });
       });
-      document.getElementById('prevChapBtn').addEventListener('click', function () { selectChapter(curChap - 1); });
-      document.getElementById('nextChapBtn').addEventListener('click', function () { selectChapter(curChap + 1); });
+      document.getElementById('prevChBtn').addEventListener('click', function () { tuneChannel(curCh - 1); });
+      document.getElementById('nextChBtn').addEventListener('click', function () { tuneChannel(curCh + 1); });
 
-      // Web Audio 轻柔氛围和弦
-      var isPlaying = false;
-      var speeds = [1, 1.25, 1.5, 2];
-      var speedIdx = 0;
+      // Web Audio 柔和演播室环境音 + 轮盘旋转 + 实时 VU 跳动
+      var playing = false;
+      var speeds = [1.0, 1.25, 1.5, 2.0];
+      var spdIdx = 0;
       var audioCtx = null;
       var masterGain = null;
       var chordTimer = null;
@@ -1463,18 +1819,18 @@
         [174.61, 220.00, 261.63, 329.63],
         [196.00, 246.94, 293.66, 392.00]
       ];
-      var playerPanel = document.getElementById('playerPanel');
-      var playBtn = document.getElementById('playBtn');
-      var playIcon = document.getElementById('playIcon');
-      var speedBtn = document.getElementById('speedBtn');
-      var ambientTip = document.getElementById('ambientTip');
+      var hardwareDeck = document.getElementById('hardwareDeck');
+      var reelDisc = document.getElementById('reelDisc');
+      var playDeckBtn = document.getElementById('playDeckBtn');
+      var speedDeckBtn = document.getElementById('speedDeckBtn');
+      var dialState = document.getElementById('dialState');
 
-      function scheduleChord() {
-        if (!isPlaying || !audioCtx) return;
-        var spd = speeds[speedIdx];
+      function playNextChord() {
+        if (!playing || !audioCtx) return;
+        var spd = speeds[spdIdx];
         var now = audioCtx.currentTime;
         var notes = chords[chordStep++ % chords.length];
-        var dur = 2.5 / spd;
+        var dur = 2.6 / spd;
         notes.forEach(function (freq, i) {
           var osc = audioCtx.createOscillator();
           var g = audioCtx.createGain();
@@ -1482,100 +1838,161 @@
           osc.type = i === 0 ? 'sine' : 'triangle';
           osc.frequency.setValueAtTime(freq, now);
           lp.type = 'lowpass';
-          lp.frequency.setValueAtTime(880, now);
+          lp.frequency.setValueAtTime(840, now);
           g.gain.setValueAtTime(0.0001, now);
-          g.gain.exponentialRampToValueAtTime(i === 0 ? 0.04 : 0.02, now + 0.3);
+          g.gain.exponentialRampToValueAtTime(i === 0 ? 0.042 : 0.02, now + 0.3);
           g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
           osc.connect(lp); lp.connect(g); g.connect(masterGain);
           osc.start(now + i * 0.04);
           osc.stop(now + dur + 0.08);
         });
-        chordTimer = setTimeout(scheduleChord, Math.round(2200 / spd));
+        chordTimer = setTimeout(playNextChord, Math.round(2200 / spd));
       }
 
-      playBtn.addEventListener('click', function () {
-        if (!isPlaying) {
+      playDeckBtn.addEventListener('click', function () {
+        if (!playing) {
           var Ctor = window.AudioContext || window.webkitAudioContext;
           if (Ctor) {
             if (!audioCtx) {
               audioCtx = new Ctor();
               masterGain = audioCtx.createGain();
-              masterGain.gain.value = 0.7;
+              masterGain.gain.value = 0.72;
               masterGain.connect(audioCtx.destination);
             }
             if (audioCtx.state === 'suspended') audioCtx.resume();
           }
-          isPlaying = true;
-          playerPanel.classList.add('playing');
-          playIcon.innerHTML = '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
-          ambientTip.textContent = '演播室氛围音播放中';
-          scheduleChord();
+          playing = true;
+          hardwareDeck.classList.add('playing');
+          reelDisc.style.animationDuration = (9 / speeds[spdIdx]).toFixed(2) + 's';
+          playDeckBtn.textContent = '❚❚ 暂停氛围音';
+          dialState.textContent = 'ON AIR';
+          playNextChord();
+          vuTimer = setInterval(function () {
+            setVuLevel(8 + Math.floor(Math.random() * 11));
+          }, 170);
         } else {
-          isPlaying = false;
+          playing = false;
           if (chordTimer) { clearTimeout(chordTimer); chordTimer = null; }
-          playerPanel.classList.remove('playing');
-          playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
-          ambientTip.textContent = '点击试听氛围音';
+          if (vuTimer) { clearInterval(vuTimer); vuTimer = null; }
+          hardwareDeck.classList.remove('playing');
+          playDeckBtn.textContent = '▶ 试听氛围音';
+          dialState.textContent = 'STANDBY';
+          setVuLevel(5 + curCh * 2);
         }
       });
 
-      speedBtn.addEventListener('click', function () {
-        speedIdx = (speedIdx + 1) % speeds.length;
-        speedBtn.textContent = speeds[speedIdx] + '×';
+      speedDeckBtn.addEventListener('click', function () {
+        spdIdx = (spdIdx + 1) % speeds.length;
+        speedDeckBtn.textContent = speeds[spdIdx].toFixed(speeds[spdIdx] % 1 === 0 ? 1 : 2) + '×';
+        reelDisc.style.animationDuration = (9 / speeds[spdIdx]).toFixed(2) + 's';
       });
 
-      /* 3. Bento 卡片液态玻璃形态切换 */
-      var glassToggle = document.getElementById('glassToggle');
-      var glassImg = document.getElementById('glassImg');
-      var glassVisual = document.getElementById('glassVisual');
-      glassToggle.addEventListener('click', function (e) {
-        var btn = e.target.closest('button[data-img]');
-        if (!btn) return;
-        glassToggle.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        var src = btn.getAttribute('data-img');
-        glassImg.style.opacity = '0.35';
+      /* 3. CH 02：液态玻璃光学切换 */
+      var opticsTabs = document.getElementById('opticsTabs');
+      var opticsImg = document.getElementById('opticsImg');
+      opticsTabs.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-img]');
+        if (!b) return;
+        opticsTabs.querySelectorAll('button').forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        opticsImg.style.opacity = '0.35';
         setTimeout(function () {
-          glassImg.src = src;
-          glassVisual.setAttribute('data-lb', src);
-          glassImg.style.opacity = '1';
+          opticsImg.src = b.getAttribute('data-img');
+          opticsImg.style.opacity = '1';
         }, 100);
       });
 
-      /* 4. 实机画廊与灯箱 */
-      var shots = [
-        { src: 'images/home_light.png', title: '主页 · 浅色待播清单', cat: 'light' },
-        { src: 'images/home.png', title: '主页 · OLED 深色模式', cat: 'dark' },
-        { src: 'images/home_collapsed.png', title: '滚动折叠三胶囊底座', cat: 'light' },
-        { src: 'images/discover_light.png', title: '探索 · 实时热榜 (浅色)', cat: 'light' },
-        { src: 'images/discover.png', title: '探索 · 实时热榜 (深色)', cat: 'dark' },
-        { src: 'images/show_detail.png', title: '节目主页与往期剧集', cat: 'detail' },
-        { src: 'images/now_playing.png', title: '全屏氛围播控台', cat: 'detail' },
-        { src: 'images/library_light.png', title: '资料库 (浅色)', cat: 'light' },
-        { src: 'images/library_shows.png', title: '已关注节目双列封面墙', cat: 'dark' },
-        { src: 'images/search_light.png', title: '搜索与 33 大分类', cat: 'light' },
-        { src: 'images/search_glass.png', title: '搜索栏玻璃折射细节', cat: 'dark' },
-        { src: 'images/settings.png', title: '设置 · OPML 与软件更新', cat: 'detail' }
+      /* 3.5. 33 大官方分类双向动态频带（自动反向流动 + 随纵向滚动左右联动） */
+      var catRow1 = [
+        { zh: '喜剧', en: 'Comedy', bg: 'linear-gradient(135deg,#FF4B8B,#FF2D55)' },
+        { zh: '科技', en: 'Tech', bg: 'linear-gradient(135deg,#3B82F6,#1D4ED8)' },
+        { zh: '社会与文化', en: 'Society', bg: 'linear-gradient(135deg,#F59E0B,#EA580C)' },
+        { zh: '商业', en: 'Business', bg: 'linear-gradient(135deg,#10B981,#047857)' },
+        { zh: '历史', en: 'History', bg: 'linear-gradient(135deg,#D97706,#92400E)' },
+        { zh: '真案', en: 'True Crime', bg: 'linear-gradient(135deg,#EF4444,#B91C1C)' },
+        { zh: '艺术', en: 'Arts', bg: 'linear-gradient(135deg,#8B5CF6,#5B21B6)' },
+        { zh: '音乐', en: 'Music', bg: 'linear-gradient(135deg,#EC4899,#BE185D)' },
+        { zh: '科学', en: 'Science', bg: 'linear-gradient(135deg,#06B6D4,#0E7490)' },
+        { zh: '教育', en: 'Education', bg: 'linear-gradient(135deg,#6366F1,#4338CA)' },
+        { zh: '新闻', en: 'News', bg: 'linear-gradient(135deg,#F43F5E,#BE123C)' }
+      ];
+      var catRow2 = [
+        { zh: '健康与健身', en: 'Health', bg: 'linear-gradient(135deg,#22C55E,#15803D)' },
+        { zh: '影视', en: 'TV & Film', bg: 'linear-gradient(135deg,#A855F7,#6B21A8)' },
+        { zh: '体育', en: 'Sports', bg: 'linear-gradient(135deg,#F97316,#C2410C)' },
+        { zh: '虚构故事', en: 'Fiction', bg: 'linear-gradient(135deg,#14B8A6,#0F766E)' },
+        { zh: '休闲', en: 'Leisure', bg: 'linear-gradient(135deg,#0EA5E9,#0369A1)' },
+        { zh: '儿童与家庭', en: 'Family', bg: 'linear-gradient(135deg,#EAB308,#CA8A04)' },
+        { zh: '政府与政治', en: 'Gov', bg: 'linear-gradient(135deg,#64748B,#334155)' },
+        { zh: '宗教与灵性', en: 'Spirit', bg: 'linear-gradient(135deg,#C084FC,#7E22CE)' },
+        { zh: '职场与管理', en: 'Careers', bg: 'linear-gradient(135deg,#2563EB,#1E3A8A)' },
+        { zh: '设计与建筑', en: 'Design', bg: 'linear-gradient(135deg,#FB7185,#E11D48)' },
+        { zh: '心理成长', en: 'Mind', bg: 'linear-gradient(135deg,#34D399,#059669)' }
       ];
 
-      var galleryGrid = document.getElementById('galleryGrid');
-      shots.forEach(function (s, idx) {
+      function fillCatTrack(id, items) {
+        var el = document.getElementById(id);
+        items.concat(items).forEach(function (c) {
+          var s = document.createElement('span');
+          s.className = 'cat-chip-live';
+          s.style.background = c.bg;
+          s.innerHTML = c.zh + '<small>' + c.en + '</small>';
+          el.appendChild(s);
+        });
+      }
+      fillCatTrack('catTrack1', catRow1);
+      fillCatTrack('catTrack2', catRow2);
+
+      var catBand = document.getElementById('catBand');
+      var catShift1 = document.getElementById('catShift1');
+      var catShift2 = document.getElementById('catShift2');
+      window.addEventListener('scroll', function () {
+        var r = catBand.getBoundingClientRect();
+        if (r.bottom < -120 || r.top > window.innerHeight + 120) return;
+        var progress = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+        var offset = (progress - 0.5) * 140;
+        catShift1.style.transform = 'translateX(' + (-offset).toFixed(1) + 'px)';
+        catShift2.style.transform = 'translateX(' + (offset).toFixed(1) + 'px)';
+      }, { passive: true });
+
+      /* 4. CH 03：实机底片画廊 + 全屏灯箱 */
+      var frames = [
+        { src: 'images/home_light.png', title: '主页 · 浅色待播清单', tag: 'LIGHT', cat: 'light' },
+        { src: 'images/home.png', title: '主页 · OLED 深色模式', tag: 'DARK', cat: 'dark' },
+        { src: 'images/home_collapsed.png', title: '滚动折叠三胶囊底座', tag: 'GLASS', cat: 'light' },
+        { src: 'images/discover_light.png', title: '探索 · 实时热榜 (浅色)', tag: 'LIGHT', cat: 'light' },
+        { src: 'images/discover.png', title: '探索 · 实时热榜 (深色)', tag: 'DARK', cat: 'dark' },
+        { src: 'images/show_detail.png', title: '节目主页与往期剧集', tag: 'SHOW', cat: 'detail' },
+        { src: 'images/now_playing.png', title: '全屏沉浸氛围播控台', tag: 'AUDIO', cat: 'detail' },
+        { src: 'images/library_light.png', title: '资料库 (浅色)', tag: 'LIGHT', cat: 'light' },
+        { src: 'images/library_shows.png', title: '已关注节目双列封面墙', tag: 'DARK', cat: 'dark' },
+        { src: 'images/search_light.png', title: '搜索与 33 大分类卡', tag: 'LIGHT', cat: 'light' },
+        { src: 'images/search_glass.png', title: '搜索栏液态玻璃折射', tag: 'GLASS', cat: 'dark' },
+        { src: 'images/settings.png', title: '设置 · OPML 与软件更新', tag: 'SPEC', cat: 'detail' }
+      ];
+
+      var contactGrid = document.getElementById('contactGrid');
+      frames.forEach(function (f, idx) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'shot-card';
-        btn.setAttribute('data-cat', s.cat);
-        btn.innerHTML = '<img loading="lazy" src="' + s.src + '" alt="' + s.title + '" /><strong>' + s.title + '</strong>';
-        btn.addEventListener('click', function () { openLightbox(idx); });
-        galleryGrid.appendChild(btn);
+        btn.className = 'frame-card';
+        btn.setAttribute('data-cat', f.cat);
+        var no = (idx < 9 ? '0' : '') + (idx + 1);
+        btn.innerHTML =
+          '<div class="frame-index"><span>FRAME ' + no + '</span><span>' + f.tag + '</span></div>' +
+          '<img loading="lazy" src="' + f.src + '" alt="' + f.title + '" />' +
+          '<strong>' + f.title + '</strong>';
+        btn.addEventListener('click', function () { openLb(idx); });
+        contactGrid.appendChild(btn);
       });
 
-      document.getElementById('galleryFilters').addEventListener('click', function (e) {
+      document.getElementById('contactFilters').addEventListener('click', function (e) {
         var b = e.target.closest('button[data-filter]');
         if (!b) return;
         var f = b.getAttribute('data-filter');
-        document.querySelectorAll('#galleryFilters .filter-btn').forEach(function (x) { x.classList.remove('active'); });
+        document.querySelectorAll('#contactFilters button').forEach(function (x) { x.classList.remove('active'); });
         b.classList.add('active');
-        galleryGrid.querySelectorAll('.shot-card').forEach(function (card) {
+        contactGrid.querySelectorAll('.frame-card').forEach(function (card) {
           card.classList.toggle('hidden', f !== 'all' && card.getAttribute('data-cat') !== f);
         });
       });
@@ -1585,39 +2002,36 @@
       var lbCap = document.getElementById('lbCap');
       var lbIdx = 0;
 
-      function openLightbox(idx) {
-        lbIdx = (idx + shots.length) % shots.length;
-        lbImg.src = shots[lbIdx].src;
-        lbCap.textContent = shots[lbIdx].title;
+      function openLb(idx) {
+        lbIdx = (idx + frames.length) % frames.length;
+        lbImg.src = frames[lbIdx].src;
+        lbCap.textContent = frames[lbIdx].title;
         lightbox.classList.add('open');
       }
-      function openLightboxSrc(src, cap) {
-        var i = shots.findIndex(function (x) { return x.src === src; });
-        if (i >= 0) openLightbox(i);
+      function openLbSrc(src, cap) {
+        var i = frames.findIndex(function (x) { return x.src === src; });
+        if (i >= 0) openLb(i);
         else { lbImg.src = src; lbCap.textContent = cap || ''; lightbox.classList.add('open'); }
       }
       function closeLb() { lightbox.classList.remove('open'); }
 
       document.querySelectorAll('[data-lb]').forEach(function (el) {
-        el.addEventListener('click', function () {
-          openLightboxSrc(el.getAttribute('data-lb'), el.getAttribute('data-cap') || '');
-        });
+        el.addEventListener('click', function () { openLbSrc(el.getAttribute('data-lb'), el.getAttribute('data-cap') || ''); });
       });
-      document.getElementById('theaterPhone').addEventListener('click', function () {
-        openLightboxSrc(theaterImg.getAttribute('src'), deckTitle.textContent);
-      });
+      document.getElementById('deckMonitor').addEventListener('click', function () { openLbSrc(deckMonitorImg.getAttribute('src'), deckTitle.textContent); });
+      document.getElementById('opticsPhone').addEventListener('click', function () { openLbSrc(opticsImg.getAttribute('src'), '液态玻璃光学实机细节'); });
       document.getElementById('lbClose').addEventListener('click', closeLb);
-      document.getElementById('lbPrev').addEventListener('click', function () { openLightbox(lbIdx - 1); });
-      document.getElementById('lbNext').addEventListener('click', function () { openLightbox(lbIdx + 1); });
+      document.getElementById('lbPrev').addEventListener('click', function () { openLb(lbIdx - 1); });
+      document.getElementById('lbNext').addEventListener('click', function () { openLb(lbIdx + 1); });
       lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLb(); });
       document.addEventListener('keydown', function (e) {
         if (!lightbox.classList.contains('open')) return;
         if (e.key === 'Escape') closeLb();
-        if (e.key === 'ArrowLeft') openLightbox(lbIdx - 1);
-        if (e.key === 'ArrowRight') openLightbox(lbIdx + 1);
+        if (e.key === 'ArrowLeft') openLb(lbIdx - 1);
+        if (e.key === 'ArrowRight') openLb(lbIdx + 1);
       });
 
-      /* 5. 国内多线路自动测速下拉菜单 + update.json 同步 */
+      /* 5. 国内多线路自动测速下拉框 + update.json 实时同步 */
       var apkUrl = 'https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.0/wave-podcasts-v1.0.0.apk';
       var versionName = '1.0.0';
       var apkSizeStr = '27.7 MB';
@@ -1632,7 +2046,7 @@
 
       var dropdown = document.getElementById('mirrorDropdown');
       var mirrorToggle = document.getElementById('mirrorToggle');
-      var mirrorItemsWrap = document.getElementById('mirrorItems');
+      var mirrorItems = document.getElementById('mirrorItems');
       var mirrorBtnLabel = document.getElementById('mirrorBtnLabel');
       var mirrorStatus = document.getElementById('mirrorStatus');
       var primaryLinks = Array.prototype.slice.call(document.querySelectorAll('.js-dl-primary'));
@@ -1655,17 +2069,17 @@
         var url = m.prefix ? m.prefix + apkUrl : apkUrl;
         primaryLinks.forEach(function (a) { a.href = url; });
         mirrorBtnLabel.textContent = m.name;
-        document.getElementById('bottomDlText').textContent = '使用「' + m.name + '」下载 v' + versionName;
+        document.getElementById('bottomDlText').textContent = '免费高速下载 v' + versionName;
         if (msStr) {
-          mirrorStatus.textContent = '已自动优选 ' + m.name + '（' + msStr + '） · ' + apkSizeStr + ' · 免费闭源无广告';
+          mirrorStatus.textContent = '已优选最快国内节点：' + m.name + '（' + msStr + '）';
         }
-        mirrorItemsWrap.querySelectorAll('.mirror-item').forEach(function (el, i) {
+        mirrorItems.querySelectorAll('.mirror-item').forEach(function (el, i) {
           el.classList.toggle('active', i === idx);
         });
       }
 
       function renderMirrors() {
-        mirrorItemsWrap.innerHTML = '';
+        mirrorItems.innerHTML = '';
         mirrors.forEach(function (m, idx) {
           var a = document.createElement('a');
           a.className = 'mirror-item' + (idx === 0 ? ' active' : '');
@@ -1676,7 +2090,7 @@
             pickMirror(idx, document.getElementById('ms-' + idx).textContent);
             dropdown.classList.remove('open');
           });
-          mirrorItemsWrap.appendChild(a);
+          mirrorItems.appendChild(a);
         });
       }
 
@@ -1713,11 +2127,10 @@
             versionName = d.versionName;
             if (d.apkUrl) apkUrl = d.apkUrl;
             if (d.apkSize) apkSizeStr = (d.apkSize / (1024 * 1024)).toFixed(1) + ' MB';
-            document.getElementById('navVer').textContent = 'v' + versionName;
-            document.getElementById('heroDlText').textContent = '免费高速下载 v' + versionName;
-            document.getElementById('verTag').textContent = 'v' + versionName + ' 正式版';
-            document.getElementById('verMeta').textContent = apkSizeStr + ' · Android 8.0+ · ' + (d.publishedAt || '');
-            document.getElementById('mirrorMenuTitle').textContent = '自动测速国内加速线路 · ' + apkSizeStr;
+            document.getElementById('topSpecTag').textContent = 'ANDROID 8.0+ · v' + versionName;
+            document.getElementById('relVer').textContent = 'v' + versionName + ' 正式版';
+            document.getElementById('relSize').textContent = apkSizeStr;
+            document.getElementById('mirrorMenuHead').textContent = '国内加速节点自动测速 · ' + apkSizeStr;
             if (d.releaseUrl) document.getElementById('releasesLink').href = d.releaseUrl;
             if (Array.isArray(d.notes) && d.notes.length) {
               var ul = document.getElementById('releaseNotes');
@@ -1749,11 +2162,11 @@
         if (b.getAttribute('data-ch') === 'alipay') {
           donateQrImg.src = 'images/qr_alipay.png';
           donateQrImg.alt = '支付宝赞赏收款码';
-          donateHint.textContent = '免费闭源无广告 · 支付宝扫一扫随心支持持续打磨更多 Apple 风格原生应用';
+          donateHint.textContent = '免费无广告 · 支付宝扫一扫随心支持持续打磨更多 Apple 风格原生应用';
         } else {
           donateQrImg.src = 'images/qr_wechat.png';
           donateQrImg.alt = '微信赞赏收款码';
-          donateHint.textContent = '免费闭源无广告 · 微信扫一扫随心支持持续打磨更多 Apple 风格原生应用';
+          donateHint.textContent = '免费无广告 · 微信扫一扫随心支持持续打磨更多 Apple 风格原生应用';
         }
       });
     })();
