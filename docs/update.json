@@ -1,20 +1,20 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
-  "publishedAt": "2026-12-24",
+  "versionCode": 3,
+  "versionName": "1.0.2",
+  "publishedAt": "2026-12-25",
   "apkSize": 29078183,
-  "apkUrl": "https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk",
-  "releaseUrl": "https://github.com/cndichengyu/wave-podcasts/releases/tag/v1.0.1",
+  "apkUrl": "https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk",
+  "releaseUrl": "https://github.com/cndichengyu/wave-podcasts/releases/tag/v1.0.2",
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk",
-    "https://gh-proxy.com/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk",
-    "https://gh.ddlc.top/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk",
-    "https://git.yylx.win/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk",
-    "https://hk.gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk"
+    "https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk",
+    "https://gh-proxy.com/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk",
+    "https://gh.ddlc.top/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk",
+    "https://git.yylx.win/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk",
+    "https://hk.gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk"
   ],
   "notes": [
-    "全新接入 Android 16+ 官方实时活动（Live Updates / 实况通知 API）：播放时在状态栏实况胶囊实时显示剩余时长，下拉与锁屏展示 ProgressStyle 章节进度条、电光紫播放头与快捷播控按钮",
-    "保留完整 MediaSession 后台锁屏与蓝牙线控，设置页新增「Android 16 实况通知」开关与系统实况权限直达入口，Android 8–15 自动无缝回退经典 MediaStyle",
-    "1:1 复刻 Apple Podcasts iOS 26 离屏出血 AGSL 液态玻璃、悬浮折叠三胶囊底座、33 大官方分类与零依赖 RSS 2.0 / OPML"
+    "修复《凹凸电波》《声动早咖啡》等喜马拉雅托管播客播放报错 (1/-2147483648)：播放器、离线下载器与 RSS 解析全链路切换 Apple Podcasts 标准 UA 并预解析跨域名/跨协议 302 重定向",
+    "新增音频流 403/网络异常自动切换候选 UA 重试，以及 RSS 源 gzip 解压与 UTF-8 BOM 兼容",
+    "支持 Android 16+ 官方实况通知（Live Updates 状态栏剩余时长胶囊 + ProgressStyle 章节进度条 + 快捷播控按钮）"
   ]
 }

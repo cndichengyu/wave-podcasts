@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://cndichengyu.github.io/wave-podcasts/"><strong>🌐 访问官方网站</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk"><strong>⚡ 国内高速下载 (v1.0.1)</strong></a>
+  <a href="https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk"><strong>⚡ 国内高速下载 (v1.0.2)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/cndichengyu/wave-podcasts/releases"><strong>📦 全部版本</strong></a>
 </p>
@@ -51,11 +51,11 @@
 
 官网与软件内部更新均内置**多节点自动测速与 4 线程分片高速下载**，国内用户推荐优先使用下方高速加速线路：
 
-- **[国内高速线路 1（推荐）](https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk)**
-- **[国内高速线路 2](https://gh-proxy.com/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk)**
-- **[国内高速线路 3](https://gh.ddlc.top/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk)**
-- **[国内高速线路 4](https://git.yylx.win/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk)**
-- **[GitHub 官方直链 (wave-podcasts-v1.0.1.apk)](https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk)** · [查看 Releases 页面](https://github.com/cndichengyu/wave-podcasts/releases/tag/v1.0.1)
+- **[国内高速线路 1（推荐）](https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk)**
+- **[国内高速线路 2](https://gh-proxy.com/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk)**
+- **[国内高速线路 3](https://gh.ddlc.top/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk)**
+- **[国内高速线路 4](https://git.yylx.win/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk)**
+- **[GitHub 官方直链 (wave-podcasts-v1.0.2.apk)](https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk)** · [查看 Releases 页面](https://github.com/cndichengyu/wave-podcasts/releases/tag/v1.0.2)
 
 ## 请开发者喝杯咖啡 ☕
 
