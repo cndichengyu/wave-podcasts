@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://cndichengyu.github.io/wave-podcasts/"><strong>🌐 访问官方网站</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.0/wave-podcasts-v1.0.0.apk"><strong>⚡ 国内高速下载 (v1.0.0)</strong></a>
+  <a href="https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk"><strong>⚡ 国内高速下载 (v1.0.1)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/cndichengyu/wave-podcasts/releases"><strong>📦 全部版本</strong></a>
 </p>
@@ -44,18 +44,18 @@
   - **资料库**：大标题同行双按钮液态玻璃胶囊、紫图标五项入口（节目 / 类别 / 已保存 / 已下载 / 最新单集）及全部二级页面；
   - **搜索**：支持滚动吸顶的液态玻璃搜索框、33 张多彩渐变插画分类卡与 Apple 播客 / 资料库双源实时检索。
 - **真实全球播客目录与自由 RSS 订阅**：实时同步 Apple 播客官方榜单（支持中国大陆、香港、台湾、美国、日本、英国多地区切换），内置零依赖原生 RSS 2.0 解析器，支持按 URL 关注任意播客及标准 OPML 订阅导入/导出。
-- **沉浸式全屏播放器与后台播控**：自动提取单集封面氛围渐变背景、播放/暂停弹簧缩放高清封面、0.5×–2.5× 变速不变调、时间戳章节一键跳转、睡眠定时、待播清单、离线下载缓存与锁屏 `MediaSession` 播控。
+- **Android 16 官方实时活动（实况通知 API）与沉浸式播控**：播放时原生调用 `setRequestPromotedOngoing` + `setShortCriticalText` + `Notification.ProgressStyle`，在状态栏实况胶囊实时显示剩余时长，通知栏与锁屏呈现章节分段进度条、电光紫播放头与快退/暂停/快进按钮；兼容 0.5×–2.5× 变速不变调、睡眠定时、离线缓存与 `MediaSession` 蓝牙线控。
 - **多节点 4 线程高速应用内更新**：支持官网 + jsDelivr 双 CDN 容灾检查，下载时自动测速锁定国内最快线路并开启 4 线程 HTTP Range 分片并发加速。
 
 ## 下载安装
 
 官网与软件内部更新均内置**多节点自动测速与 4 线程分片高速下载**，国内用户推荐优先使用下方高速加速线路：
 
-- **[国内高速线路 1（推荐）](https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.0/wave-podcasts-v1.0.0.apk)**
-- **[国内高速线路 2](https://gh-proxy.com/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.0/wave-podcasts-v1.0.0.apk)**
-- **[国内高速线路 3](https://gh.ddlc.top/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.0/wave-podcasts-v1.0.0.apk)**
-- **[国内高速线路 4](https://git.yylx.win/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.0/wave-podcasts-v1.0.0.apk)**
-- **[GitHub 官方直链 (wave-podcasts-v1.0.0.apk)](https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.0/wave-podcasts-v1.0.0.apk)** · [查看 Releases 页面](https://github.com/cndichengyu/wave-podcasts/releases/tag/v1.0.0)
+- **[国内高速线路 1（推荐）](https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk)**
+- **[国内高速线路 2](https://gh-proxy.com/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk)**
+- **[国内高速线路 3](https://gh.ddlc.top/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk)**
+- **[国内高速线路 4](https://git.yylx.win/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk)**
+- **[GitHub 官方直链 (wave-podcasts-v1.0.1.apk)](https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.1/wave-podcasts-v1.0.1.apk)** · [查看 Releases 页面](https://github.com/cndichengyu/wave-podcasts/releases/tag/v1.0.1)
 
 ## 请开发者喝杯咖啡 ☕
 
