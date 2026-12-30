@@ -1,20 +1,23 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
-  "publishedAt": "2026-12-25",
-  "apkSize": 29078183,
-  "apkUrl": "https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk",
-  "releaseUrl": "https://github.com/cndichengyu/wave-podcasts/releases/tag/v1.0.2",
+  "versionCode": 4,
+  "versionName": "1.0.3",
+  "publishedAt": "2026-12-30",
+  "apkSize": 29209279,
+  "apkUrl": "https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.3/wave-podcasts-v1.0.3.apk",
+  "releaseUrl": "https://github.com/cndichengyu/wave-podcasts/releases/tag/v1.0.3",
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk",
-    "https://gh-proxy.com/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk",
-    "https://gh.ddlc.top/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk",
-    "https://git.yylx.win/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk",
-    "https://hk.gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.2/wave-podcasts-v1.0.2.apk"
+    "https://gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.3/wave-podcasts-v1.0.3.apk",
+    "https://gh-proxy.com/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.3/wave-podcasts-v1.0.3.apk",
+    "https://gh.ddlc.top/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.3/wave-podcasts-v1.0.3.apk",
+    "https://git.yylx.win/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.3/wave-podcasts-v1.0.3.apk",
+    "https://hk.gh-proxy.org/https://github.com/cndichengyu/wave-podcasts/releases/download/v1.0.3/wave-podcasts-v1.0.3.apk"
   ],
   "notes": [
-    "修复《凹凸电波》《声动早咖啡》等喜马拉雅托管播客播放报错 (1/-2147483648)：播放器、离线下载器与 RSS 解析全链路切换 Apple Podcasts 标准 UA 并预解析跨域名/跨协议 302 重定向",
-    "新增音频流 403/网络异常自动切换候选 UA 重试，以及 RSS 源 gzip 解压与 UTF-8 BOM 兼容",
-    "支持 Android 16+ 官方实况通知（Live Updates 状态栏剩余时长胶囊 + ProgressStyle 章节进度条 + 快捷播控按钮）"
+    "修复努比亚 Z80 Ultra 等 Android 16 / Adreno 8xx 机型一打开即闪退问题：新增液态玻璃 Vulkan 着色器安全降级与启动熔断保护、修复 AGSL pow(0.0) 边界、升级字体加载引擎消除文件描述符风险并延后首帧权限弹窗",
+    "底部迷你播放器与全屏播放器新增无缝共享元素展开与下拉收起动画",
+    "所有弹出列表菜单新增跟手液态玻璃形变、光斑追踪与列表项磁吸胶囊高亮",
+    "修复搜索页轻微上滑时出现双搜索框的过渡问题，改为单胶囊无缝吸顶变形",
+    "主页 / 新发现 / 资料库 / 搜索卡片与节目/单集详情页新增双向共享封面飞跃动画（同步支持预测性返回）",
+    "新增在听单集 20 秒本地音频块缓存代理（QuickAudioCache），冷重启点击播放零等待秒开"
   ]
 }
